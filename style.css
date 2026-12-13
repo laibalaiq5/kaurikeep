@@ -18,7 +18,7 @@
 
 .container{
     max-width: 1200px;
-    width: 90%;
+    width: 200%;
     margin: auto;
 }
 
@@ -27,7 +27,7 @@
     position: fixed;
     width: 100%;
     background: #0a0a0a;
-    color: #000;
+    color: #e4d1d1;
     opacity: 0.85;
     z-index: 100;
 }
@@ -36,28 +36,27 @@
     display: flex;
     justify-content: space-between;
     height: 64px;
+    width: 100%;
     align-items: center;
 }
 
 .menu-items{
     order: 2;
     display: flex;
+
 }
-.logo{
-    order: 1;
-    font-size: 2.3rem;
-}
+
 
 .menu-items li{
     list-style: none;
     margin-left: 1.5rem;
-    font-size: 1.3rem;
+    font-size: 1.6rem;
 }
 
 .navbar a{
-    color: #444;
+    color: #dacdcd;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
     transition: color 0.3s ease-in-out;
 }
 
@@ -79,6 +78,7 @@
         display: block;
         position: relative;
         height: 64px;
+        width: 100%;
     }
 
     .navbar-container input[type="checkbox"]{
@@ -130,16 +130,16 @@
 
     .navbar .menu-items{
         padding-top: 100px;
-        background: #fff;
+        background: #0a0a0a;
         height: 100vh;
-        max-width: 300px;
+        max-width: 800px;
         transform: translate(-150%);
         display: flex;
         flex-direction: column;
         margin-left: -40px;
         padding-left: 40px;
         transition: transform 0.5s ease-in-out;
-        box-shadow:  5px 0px 10px 0px #aaa;
+        box-shadow:  5px 0px 10px 0px #030303;
         overflow: scroll;
     }
 
@@ -196,5 +196,60 @@
 @media (max-width: 480px) {
     .logo img {
         width: 90px;
+    }
+}
+
+
+
+/* Navbar */
+.navbar {
+    width: 100%;
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Menu items */
+.menu-items {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    .navbar-container {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .menu-items {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .menu-items li {
+        width: 100%;
+    }
+
+    .menu-items li a {
+        display: block;
+        width: 100%;
+        padding: 10px 15px;
+        box-sizing: border-box;
+    }
+
+    .logo img {
+        width: 100px;
+        height: auto;
     }
 }
