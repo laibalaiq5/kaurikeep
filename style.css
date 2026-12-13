@@ -1,87 +1,109 @@
 *,
 /* navbar */
 *::after,
-*::before{
+*::before {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+    background: transparent;
 }
 
-.html{
-    font-size: 62.5%;
+html,
+html,
+.html {
+    font-size: 100%;
+    background: #686a70 !important;
+    color: #ffffff !important;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #45474b !important;
+    color: #ffffff !important;
 }
 
 .navbar input[type="checkbox"],
-.navbar .hamburger-lines{
+.navbar .hamburger-lines {
     display: none;
 }
 
-.container{
+.container {
     max-width: 1200px;
     width: 200%;
     margin: auto;
 }
 
-.navbar{
-    box-shadow: 0px 5px 10px 0px #aaa;
+.navbar {
+    box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
     position: fixed;
     width: 100%;
-    background: #0a0a0a;
-    color: #e4d1d1;
-    opacity: 0.85;
+    background: #0a0a0a !important;
+    color: #ffffff !important;
+    opacity: 0.92;
     z-index: 100;
+    border: none;
+    outline: none;
 }
 
-.navbar-container{
+.navbar-container {
     display: flex;
     justify-content: space-between;
     height: 64px;
     width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
     align-items: center;
+    border: none;
 }
 
-.menu-items{
+.menu-items {
     order: 2;
     display: flex;
-
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+    border: none;
 }
 
-
-.menu-items li{
+.menu-items li {
     list-style: none;
     margin-left: 1.5rem;
-    font-size: 1.6rem;
+    font-size: 1.3rem;
 }
 
-.navbar a{
-    color: #dacdcd;
+.navbar a {
+    color: #ffffff !important;
     text-decoration: none;
-    font-weight: 600;
+    font-family: "Archivo Black", sans-serif;
+    font-weight: 400;
+    font-style: normal;
     transition: color 0.3s ease-in-out;
 }
 
-.navbar a:hover{
-    color: #117964;
+.navbar a:hover {
+    color: rgb(66, 212, 251) !important;
 }
 
-@media (max-width: 768px){
-    .navbar{
-        opacity: 0.95;
+@media (max-width: 768px) {
+    .navbar {
+        opacity: 0.96;
     }
 
     .navbar-container input[type="checkbox"],
-    .navbar-container .hamburger-lines{
+    .navbar-container .hamburger-lines {
         display: block;
     }
 
-    .navbar-container{
+    .navbar-container {
         display: block;
         position: relative;
         height: 64px;
         width: 100%;
+        padding: 0 12px;
     }
 
-    .navbar-container input[type="checkbox"]{
+    .navbar-container input[type="checkbox"] {
         position: absolute;
         display: block;
         height: 32px;
@@ -93,8 +115,7 @@
         cursor: pointer;
     }
 
-    .navbar-container .hamburger-lines{
-        display: block;
+    .navbar-container .hamburger-lines {
         height: 28px;
         width: 35px;
         position: absolute;
@@ -106,90 +127,103 @@
         justify-content: space-between;
     }
 
-    .navbar-container .hamburger-lines .line{
+    .navbar-container .hamburger-lines .line {
         display: block;
         height: 4px;
         width: 100%;
         border-radius: 10px;
-        background: #333;
+        background: #ffffff !important;
     }
-    
-    .navbar-container .hamburger-lines .line1{
+
+    .navbar-container .hamburger-lines .line1 {
         transform-origin: 0% 0%;
         transition: transform 0.3s ease-in-out;
     }
 
-    .navbar-container .hamburger-lines .line2{
+    .navbar-container .hamburger-lines .line2 {
         transition: transform 0.2s ease-in-out;
     }
 
-    .navbar-container .hamburger-lines .line3{
+    .navbar-container .hamburger-lines .line3 {
         transform-origin: 0% 100%;
         transition: transform 0.3s ease-in-out;
     }
 
-    .navbar .menu-items{
+    .navbar .menu-items {
         padding-top: 100px;
-        background: #0a0a0a;
+        background: #0a0a0a !important;
         height: 100vh;
-        max-width: 800px;
+        width: 85%;
+        max-width: 700px;
         transform: translate(-150%);
         display: flex;
         flex-direction: column;
-        margin-left: -40px;
-        padding-left: 40px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 30px;
         transition: transform 0.5s ease-in-out;
-        box-shadow:  5px 0px 10px 0px #030303;
-        overflow: scroll;
+        box-shadow: 5px 0px 10px 0px #030303;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        box-sizing: border-box;
     }
 
-    .navbar .menu-items li{
+    .navbar .menu-items::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar .menu-items li {
+        width: 100%;
         margin-bottom: 1.8rem;
         font-size: 1.1rem;
         font-weight: 500;
     }
 
-    .logo{
+    .navbar .menu-items li a {
+        display: block;
+        width: 100%;
+        padding: 10px 10px;
+        box-sizing: border-box;
+        color: #ffffff !important;
+    }
+
+    .logo {
         position: absolute;
         top: 10px;
         right: 15px;
         font-size: 2.5rem;
     }
 
-    .navbar-container input[type="checkbox"]:checked ~ .menu-items{
+    .navbar-container input[type="checkbox"]:checked ~ .menu-items {
         transform: translateX(0);
     }
 
-    .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line1{
+    .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line1 {
         transform: rotate(45deg);
     }
 
-    .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line2{
+    .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line2 {
         transform: scaleY(0);
     }
 
-    .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line3{
+    .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line3 {
         transform: rotate(-45deg);
     }
 
-}
-
-@media (max-width: 500px){
-    .navbar-container input[type="checkbox"]:checked ~ .logo{
-        display: none;
-    }
-}
-.logo img {
-    width: 100px;
-    height: auto;
-    max-width: 70%;
-    object-fit: contain;
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
     .logo img {
         width: 110px;
+        margin-top: -36px;
+        height: auto;
+        max-width: 100%;
+        display: block;
+    }
+}
+
+@media (max-width: 500px) {
+    .navbar-container input[type="checkbox"]:checked ~ .logo {
+        display: none;
     }
 }
 
@@ -199,57 +233,50 @@
     }
 }
 
-
-
-/* Navbar */
-.navbar {
-    width: 100%;
+.logo img {
+    width: 120px;
+    height: auto;
+    max-width: 70%;
+    margin-top: -27px;
+    object-fit: contain;
+    display: block;
 }
 
-.navbar-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: auto;
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Menu items */
-.menu-items {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    list-style: none;
+.archivo-black-regular {
+    font-family: "Archivo Black", sans-serif;
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
+.page-view {
+    display: none;
+    background-color: #38393d;
+    color: #ffffff;
+}
 
-    .navbar-container {
-        width: 100%;
-        padding: 0 15px;
-    }
+.page-view.active {
+    display: block;
+    animation: fadeIn 0.25s ease-in-out;
+}
 
-    .menu-items {
-        width: 100%;
-        box-sizing: border-box;
-    }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
-    .menu-items li {
-        width: 100%;
-    }
+.hero-gradient-white {
+    background: linear-gradient(90deg, rgba(9, 13, 22, 0.90) 0%, rgba(9, 13, 22, 0.68) 55%, rgba(9, 13, 22, 0.30) 100%);
+}
 
-    .menu-items li a {
-        display: block;
-        width: 100%;
-        padding: 10px 15px;
-        box-sizing: border-box;
-    }
+.industrial-pattern-cyan {
+    background-image: radial-gradient(rgba(66, 212, 251, 0.25) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
 
-    .logo img {
-        width: 100px;
-        height: auto;
-    }
+/* Active link highlight in your custom navbar */
+.navbar .menu-items a.active-nav {
+    color: rgb(66, 212, 251) !important;
+    border-bottom: 2px solid rgb(66, 212, 251);
 }
