@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +9,9 @@
   <!-- Google Fonts: Archivo Black (Navbar & Display Headings) + Inter / Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -16,7 +19,13 @@
   <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="icon" type="image/png" href="assets/title.png" />
-  <link rel="stylesheet" href="style.css" class="css">
+  <link rel="stylesheet" href="style.css" class="css" />
+
+  <!-- EmailJS SDK & Initialization -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    emailjs.init({ publicKey: "y5FZv1QQbqIyeUODy" });
+  </script>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,7 +53,7 @@
 
   <style>
     /* ==========================================================================
-       1. BASE THEME & BRAND VARIABLES (Matched to Kauri Keep Shield & Arrow Logo)
+       1. BASE THEME & BRAND VARIABLES
        ========================================================================== */
     :root {
       --bg-deep: #050d18;
@@ -88,7 +97,7 @@
     }
 
     /* ==========================================================================
-       2. CUSTOM NAVBAR & MOBILE HAMBURGER TOGGLE (User-Specified Architecture)
+       2. CUSTOM NAVBAR & MOBILE HAMBURGER TOGGLE
        ========================================================================== */
     .navbar input[type="checkbox"],
     .navbar .hamburger-lines {
@@ -204,7 +213,6 @@
       transform: scale(1.03);
     }
 
-    /* Mobile Responsive Navbar & Smooth Slide Drawer */
     @media (max-width: 768px) {
       .navbar {
         opacity: 0.98;
@@ -270,21 +278,19 @@
         transition: transform 0.3s ease-in-out;
       }
 
-      /* Hamburger Animation on Check */
-      .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line1 {
+      .navbar-container input[type="checkbox"]:checked~.hamburger-lines .line1 {
         transform: rotate(42deg);
       }
 
-      .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line2 {
+      .navbar-container input[type="checkbox"]:checked~.hamburger-lines .line2 {
         transform: scaleY(0);
         opacity: 0;
       }
 
-      .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line3 {
+      .navbar-container input[type="checkbox"]:checked~.hamburger-lines .line3 {
         transform: rotate(-42deg);
       }
 
-      /* Mobile Slide-Out Menu */
       .navbar .menu-items {
         position: fixed;
         top: 68px;
@@ -305,7 +311,7 @@
         z-index: 9;
       }
 
-      .navbar-container input[type="checkbox"]:checked ~ .menu-items {
+      .navbar-container input[type="checkbox"]:checked~.menu-items {
         transform: translateX(0);
       }
 
@@ -322,7 +328,6 @@
         display: block;
       }
 
-      /* Logo positioned cleanly on the right in mobile */
       .logo {
         position: absolute;
         top: 8px;
@@ -354,13 +359,13 @@
         opacity: 0;
         transform: translateY(18px);
       }
+
       100% {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    /* Scroll Reveal Animation */
     .reveal {
       opacity: 0;
       transform: translateY(26px);
@@ -372,11 +377,12 @@
       transform: translateY(0);
     }
 
-    /* Floating Shield Glow Animation */
     @keyframes floatSlow {
-      0%, 100% {
+      0%,
+      100% {
         transform: translateY(0px);
       }
+
       50% {
         transform: translateY(-8px);
       }
@@ -468,7 +474,6 @@
       text-transform: uppercase;
     }
 
-    /* Custom Dark Tables */
     .kauri-table {
       width: 100%;
       border-collapse: separate;
@@ -499,7 +504,6 @@
       background: rgba(66, 212, 251, 0.05);
     }
 
-    /* Image Frame Styling */
     .facility-img-wrapper {
       position: relative;
       border-radius: 1rem;
@@ -519,7 +523,6 @@
       transform: scale(1.04);
     }
 
-    /* Custom Form Inputs */
     .kauri-input {
       background: rgba(5, 13, 24, 0.85) !important;
       border: 1px solid rgba(66, 212, 251, 0.28) !important;
@@ -539,7 +542,6 @@
       color: #64748b !important;
     }
 
-    /* Filter Pill Buttons */
     .filter-pill {
       padding: 0.5rem 1.1rem;
       border-radius: 9999px;
@@ -560,7 +562,6 @@
       box-shadow: 0 4px 14px rgba(66, 212, 251, 0.35);
     }
 
-    /* Subtle Tech Grid Overlay */
     .tech-grid-bg {
       background-size: 42px 42px;
       background-image:
@@ -569,10 +570,11 @@
     }
   </style>
 </head>
+
 <body class="tech-grid-bg">
 
   <!-- ========================================================================
-       CUSTOM NAVBAR (Linked to all 4 pages with Mobile Toggle Checkbox)
+       CUSTOM NAVBAR
        ======================================================================== -->
   <nav class="navbar">
     <div class="navbar-container container mobile-navbar archivo-black-regular">
@@ -590,27 +592,23 @@
         <li><a href="#page-contact" data-nav="contact" onclick="switchPage(event, 'contact')">Contact</a></li>
       </ul>
 
-      <h1 class="logo">
+      <div class="logo">
         <a href="#page-home" onclick="switchPage(event, 'home')" title="Kauri Keep Logistics & Warehousing Limited">
-          <!-- Primary path assets/download.png with crisp embedded SVG fallback matching the exact shield + cyan upward arrow + white typography logo -->
-          <img
-            src="assets/download.png"
-            alt="Kauri Keep Logistics Logo"
-            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 95%22%3E%3Cdefs%3E%3ClinearGradient id=%22g1%22 x1=%220%25%22 y1=%22100%25%22 x2=%22100%25%22 y2=%220%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%230b6fb8%22/%3E%3Cstop offset=%2255%25%22 stop-color=%22%23269bd6%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%2342d4fb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform=%22translate(105,4)%22%3E%3Cpath d=%22M25 2 L44 7 L44 24 C44 37 35 46 25 51 C15 46 6 37 6 24 L6 7 Z%22 fill=%22none%22 stroke=%22url(%23g1)%22 stroke-width=%224.2%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M2 40 C16 38 28 24 41 11 M31 10 L43 9 L42 21%22 fill=%22none%22 stroke=%22url(%23g1)%22 stroke-width=%224.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M28 29 L41 42%22 stroke=%22url(%23g1)%22 stroke-width=%224.5%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Ctext x=%22130%22 y=%2274%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial Black, sans-serif%22 font-weight=%22900%22 font-size=%2219%22 letter-spacing=%221.5%22%3EKAURI KEEP%3C/text%3E%3Ctext x=%22130%22 y=%2289%22 text-anchor=%22middle%22 fill=%22%2342d4fb%22 font-family=%22Arial, sans-serif%22 font-weight=%22700%22 font-size=%2210.5%22 letter-spacing=%222.5%22%3EKEEP LOGISTICS%3C/text%3E%3C/svg%3E';"
-          />
+          <img src="assets/download.png" alt="Kauri Keep Logistics Logo"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 95%22%3E%3Cdefs%3E%3ClinearGradient id=%22g1%22 x1=%220%25%22 y1=%22100%25%22 x2=%22100%25%22 y2=%220%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%230b6fb8%22/%3E%3Cstop offset=%2255%25%22 stop-color=%22%23269bd6%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%2342d4fb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform=%22translate(105,4)%22%3E%3Cpath d=%22M25 2 L44 7 L44 24 C44 37 35 46 25 51 C15 46 6 37 6 24 L6 7 Z%22 fill=%22none%22 stroke=%22url(%23g1)%22 stroke-width=%224.2%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M2 40 C16 38 28 24 41 11 M31 10 L43 9 L42 21%22 fill=%22none%22 stroke=%22url(%23g1)%22 stroke-width=%224.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M28 29 L41 42%22 stroke=%22url(%23g1)%22 stroke-width=%224.5%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Ctext x=%22130%22 y=%2274%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial Black, sans-serif%22 font-weight=%22900%22 font-size=%2219%22 letter-spacing=%221.5%22%3EKAURI KEEP%3C/text%3E%3Ctext x=%22130%22 y=%2289%22 text-anchor=%22middle%22 fill=%22%2342d4fb%22 font-family=%22Arial, sans-serif%22 font-weight=%22700%22 font-size=%2210.5%22 letter-spacing=%222.5%22%3EKEEP LOGISTICS%3C/text%3E%3C/svg%3E';" />
         </a>
-      </h1>
+      </div>
     </div>
   </nav>
 
   <!-- Mobile Backdrop Overlay when Menu is Open -->
-  <div id="mobile-nav-backdrop" class="fixed inset-0 bg-black/60 z-[998] hidden backdrop-blur-xs" onclick="closeMobileMenu()"></div>
+  <div id="mobile-nav-backdrop" class="fixed inset-0 bg-black/60 z-[998] hidden backdrop-blur-xs"
+    onclick="closeMobileMenu()"></div>
 
   <!-- ========================================================================
        PAGE 1: HOME (#page-home)
        ======================================================================== -->
   <main id="page-home" class="spa-page active-page">
-    <!-- Hero Section -->
     <section class="relative overflow-hidden py-14 md:py-20 border-b border-cyan-500/15">
       <div class="container px-4">
         <div class="row align-items-center g-5">
@@ -629,10 +627,13 @@
             </p>
 
             <p class="text-slate-300 text-base leading-relaxed mb-6 max-w-2xl">
-              Engineered to support large-scale commercial, industrial, and retail logistics operations across New Zealand. Since consolidating into our central high-capacity logistics complex on <strong class="text-white">15 December 2022</strong>, our unified workforce of <strong class="text-cyan-300">4,000+ personnel</strong> and <strong class="text-cyan-300">500+ commercial transports</strong> delivers seamless dock-to-door supply chain execution.
+              Engineered to support large-scale commercial, industrial, and retail logistics operations across New
+              Zealand. Since consolidating into our central high-capacity logistics complex on <strong
+                class="text-white">15 December 2022</strong>, our unified workforce of <strong
+                class="text-cyan-300">4,000+ personnel</strong> and <strong class="text-cyan-300">500+ commercial
+                transports</strong> delivers seamless dock-to-door supply chain execution.
             </p>
 
-            <!-- Action Buttons -->
             <div class="flex flex-wrap gap-3 mb-7">
               <button onclick="switchPage(event, 'services')" class="btn-kauri-primary">
                 <i class="fa-solid fa-boxes-stacked"></i>
@@ -644,14 +645,15 @@
               </button>
             </div>
 
-            <!-- Quick Direct Contact Strip -->
             <div class="flex flex-wrap items-center gap-4 text-sm text-slate-300 pt-2 border-t border-slate-800">
-              <a href="mailto:hr@kaurikeep.co.nz" class="inline-flex items-center gap-2 text-cyan-300 hover:text-white transition no-underline">
+              <a href="mailto:hr@kaurikeep.co.nz"
+                class="inline-flex items-center gap-2 text-cyan-300 hover:text-white transition no-underline">
                 <i class="fa-solid fa-envelope text-cyan-400"></i>
                 <span>hr@kaurikeep.co.nz</span>
               </a>
               <span class="text-slate-600">|</span>
-              <a href="tel:+642040175618" class="inline-flex items-center gap-2 text-cyan-300 hover:text-white transition no-underline">
+              <a href="tel:+642040175618"
+                class="inline-flex items-center gap-2 text-cyan-300 hover:text-white transition no-underline">
                 <i class="fa-solid fa-phone text-cyan-400"></i>
                 <span>+64 20 4017 5618</span>
               </a>
@@ -663,25 +665,26 @@
             </div>
           </div>
 
-          <!-- Hero Right Visual: Figure 1 High-Bay Warehouse + Live Capacity Badge -->
           <div class="col-lg-5">
             <div class="relative animate-float">
               <div class="facility-img-wrapper aspect-[4/3]">
-                <!-- Figure 1 Visual: High-bay pallet racking, organized storage aisles, and forklift operations -->
-                <img
-                  id="hero-warehouse-img"
+                <img id="hero-warehouse-img"
                   src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85"
                   alt="Figure 1: High-bay pallet racking, organized storage aisles, and certified material-handling operations"
-                  onerror="this.src='https://placehold.co/800x600/091628/42d4fb?text=Kauri+Keep+High-Bay+Warehouse'"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#050d18] via-transparent to-transparent opacity-80"></div>
-                <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[#050d18]/90 border border-cyan-400/30 backdrop-blur-md">
+                  onerror="this.src='https://placehold.co/800x600/091628/42d4fb?text=Kauri+Keep+High-Bay+Warehouse'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#050d18] via-transparent to-transparent opacity-80">
+                </div>
+                <div
+                  class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[#050d18]/90 border border-cyan-400/30 backdrop-blur-md">
                   <div class="flex items-center justify-between gap-2">
                     <div>
-                      <span class="text-[11px] uppercase tracking-wider text-cyan-400 font-bold block">Figure 1 • Main Distribution Center</span>
-                      <p class="text-xs text-slate-200 m-0">High-bay selective pallet racking &amp; certified material-handling aisles.</p>
+                      <span class="text-[11px] uppercase tracking-wider text-cyan-400 font-bold block">Figure 1 • Main
+                        Distribution Center</span>
+                      <p class="text-xs text-slate-200 m-0">High-bay selective pallet racking &amp; certified
+                        material-handling aisles.</p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-bold shrink-0">24/7 Ops</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-bold shrink-0">24/7
+                      Ops</span>
                   </div>
                 </div>
               </div>
@@ -689,10 +692,10 @@
           </div>
         </div>
 
-        <!-- 4 Verified Benchmarks Counter Strip -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
           <div class="kauri-card p-4 sm:p-5 text-center reveal">
-            <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
+            <div
+              class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
               <i class="fa-solid fa-users-gear"></i>
             </div>
             <div class="font-display text-2xl sm:text-3xl text-white mb-1">
@@ -703,40 +706,45 @@
           </div>
 
           <div class="kauri-card p-4 sm:p-5 text-center reveal">
-            <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
+            <div
+              class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
               <i class="fa-solid fa-truck-fast"></i>
             </div>
             <div class="font-display text-2xl sm:text-3xl text-white mb-1">
               <span class="stat-counter" data-target="500">0</span>+
             </div>
-            <div class="text-xs sm:text-sm font-semibold text-cyan-300 uppercase tracking-wide">Commercial Transports</div>
+            <div class="text-xs sm:text-sm font-semibold text-cyan-300 uppercase tracking-wide">Commercial Transports
+            </div>
             <p class="text-xs text-slate-400 mt-1 mb-0">Linehaul, regional &amp; container haulage units</p>
           </div>
 
           <div class="kauri-card p-4 sm:p-5 text-center reveal">
-            <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
+            <div
+              class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
               <i class="fa-solid fa-calendar-check"></i>
             </div>
             <div class="font-display text-xl sm:text-2xl text-white mb-1 pt-1">15 Dec 2022</div>
-            <div class="text-xs sm:text-sm font-semibold text-cyan-300 uppercase tracking-wide">Facility Consolidation</div>
+            <div class="text-xs sm:text-sm font-semibold text-cyan-300 uppercase tracking-wide">Facility Consolidation
+            </div>
             <p class="text-xs text-slate-400 mt-1 mb-0">Centralized high-capacity logistics complex</p>
           </div>
 
           <div class="kauri-card p-4 sm:p-5 text-center reveal">
-            <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
+            <div
+              class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
               <i class="fa-solid fa-award"></i>
             </div>
             <div class="font-display text-2xl sm:text-3xl text-white mb-1">
               <span class="stat-counter" data-target="100">0</span>%
             </div>
-            <div class="text-xs sm:text-sm font-semibold text-cyan-300 uppercase tracking-wide">Statutory Compliance</div>
+            <div class="text-xs sm:text-sm font-semibold text-cyan-300 uppercase tracking-wide">Statutory Compliance
+            </div>
             <p class="text-xs text-slate-400 mt-1 mb-0">Accredited employer &amp; labour law adherence</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Core Mission, Vision & Operational Values -->
     <section class="py-14 md:py-16">
       <div class="container px-4">
         <div class="text-center max-w-3xl mx-auto mb-12 reveal">
@@ -748,55 +756,63 @@
             BUILT ON DISCIPLINED GOVERNANCE &amp; <span class="text-cyan-400">UNIFIED EXECUTION</span>
           </h2>
           <p class="text-slate-300 text-sm sm:text-base">
-            Every stage of our warehousing and transport operation is backed by documented standard operating procedures, continuous floor supervision, and full statutory compliance.
+            Every stage of our warehousing and transport operation is backed by documented standard operating
+            procedures, continuous floor supervision, and full statutory compliance.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="kauri-card p-6 reveal">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
               <i class="fa-solid fa-bullseye"></i>
             </div>
             <h3 class="font-heading font-bold text-lg text-white mb-2">Operational Precision</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-0">
-              Maintaining rigorous inventory accuracy, damage-free cargo handling, and predictable dispatch schedules across every inbound and outbound shipment.
+              Maintaining rigorous inventory accuracy, damage-free cargo handling, and predictable dispatch schedules
+              across every inbound and outbound shipment.
             </p>
           </div>
 
           <div class="kauri-card p-6 reveal">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
               <i class="fa-solid fa-hand-holding-heart"></i>
             </div>
             <h3 class="font-heading font-bold text-lg text-white mb-2">Workforce Dignity</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-0">
-              Operating strictly in accordance with national labour laws, guaranteeing fair statutory wages, safe conditions, clean accommodation, and nutritious daily meals.
+              Operating strictly in accordance with national labour laws, guaranteeing fair statutory wages, safe
+              conditions, clean accommodation, and nutritious daily meals.
             </p>
           </div>
 
           <div class="kauri-card p-6 reveal">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
               <i class="fa-solid fa-certificate"></i>
             </div>
             <h3 class="font-heading font-bold text-lg text-white mb-2">Accredited Integrity</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-0">
-              Upholding our verified standing on the official accredited company register through transparent governance, audited standards, and ethical partnerships.
+              Upholding our verified standing on the official accredited company register through transparent
+              governance, audited standards, and ethical partnerships.
             </p>
           </div>
 
           <div class="kauri-card p-6 reveal">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
               <i class="fa-solid fa-network-wired"></i>
             </div>
             <h3 class="font-heading font-bold text-lg text-white mb-2">End-to-End Accountability</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-0">
-              Eliminating supply chain fragmentation by synchronizing high-bay warehousing, value-added order fulfillment, and 500+ fleet transport operations.
+              Eliminating supply chain fragmentation by synchronizing high-bay warehousing, value-added order
+              fulfillment, and 500+ fleet transport operations.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Visual Infrastructure Gallery (All 3 PDF Facility Visuals Showcased) -->
     <section class="py-14 bg-[#071120]/85 border-y border-cyan-500/15">
       <div class="container px-4">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 reveal">
@@ -816,15 +832,13 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Visual 1: High-Bay Warehousing -->
           <div class="kauri-card overflow-hidden flex flex-col reveal">
             <div class="facility-img-wrapper rounded-none border-0 border-b border-cyan-500/20 h-56">
-              <img
-                src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=85"
+              <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=85"
                 alt="High-bay pallet racking and forklift aisles"
-                onerror="this.src='https://placehold.co/800x500/091628/42d4fb?text=High-Bay+Pallet+Racking'"
-              />
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#050d18]/90 text-cyan-300 text-xs font-bold border border-cyan-400/30">
+                onerror="this.src='https://placehold.co/800x500/091628/42d4fb?text=High-Bay+Pallet+Racking'" />
+              <span
+                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#050d18]/90 text-cyan-300 text-xs font-bold border border-cyan-400/30">
                 Figure 1 • Storage Aisles
               </span>
             </div>
@@ -832,25 +846,25 @@
               <div>
                 <h3 class="font-heading font-bold text-lg text-white mb-2">High-Bay Pallet Racking &amp; Handling</h3>
                 <p class="text-slate-300 text-sm leading-relaxed">
-                  Selective pallet racking, clear aisle markings, strict load-limit compliance, and certified forklift operators maintaining rapid multi-shift stock flow.
+                  Selective pallet racking, clear aisle markings, strict load-limit compliance, and certified forklift
+                  operators maintaining rapid multi-shift stock flow.
                 </p>
               </div>
-              <a href="#page-services" onclick="switchPage(event, 'services')" class="text-cyan-400 text-sm font-semibold hover:text-cyan-300 inline-flex items-center gap-2 mt-3 no-underline">
+              <a href="#page-services" onclick="switchPage(event, 'services')"
+                class="text-cyan-400 text-sm font-semibold hover:text-cyan-300 inline-flex items-center gap-2 mt-3 no-underline">
                 <span>Inspect Warehousing Divisions</span>
                 <i class="fa-solid fa-chevron-right text-xs"></i>
               </a>
             </div>
           </div>
 
-          <!-- Visual 2: 500+ Commercial Fleet -->
           <div class="kauri-card overflow-hidden flex flex-col reveal">
             <div class="facility-img-wrapper rounded-none border-0 border-b border-cyan-500/20 h-56">
-              <img
-                src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85"
+              <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85"
                 alt="Commercial linehaul and distribution fleet staged at logistics hub"
-                onerror="this.src='https://placehold.co/800x500/091628/42d4fb?text=500%2B+Transport+Fleet'"
-              />
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#050d18]/90 text-cyan-300 text-xs font-bold border border-cyan-400/30">
+                onerror="this.src='https://placehold.co/800x500/091628/42d4fb?text=500%2B+Transport+Fleet'" />
+              <span
+                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#050d18]/90 text-cyan-300 text-xs font-bold border border-cyan-400/30">
                 Figure 2 • 500+ Transports
               </span>
             </div>
@@ -858,25 +872,25 @@
               <div>
                 <h3 class="font-heading font-bold text-lg text-white mb-2">Commercial Linehaul &amp; Fleet Hub</h3>
                 <p class="text-slate-300 text-sm leading-relaxed">
-                  500+ linehaul trucks, regional distribution vehicles, and port container haulage units staged at our logistics depot for synchronized dock-to-door dispatch.
+                  500+ linehaul trucks, regional distribution vehicles, and port container haulage units staged at our
+                  logistics depot for synchronized dock-to-door dispatch.
                 </p>
               </div>
-              <a href="#page-services" onclick="switchPage(event, 'services')" class="text-cyan-400 text-sm font-semibold hover:text-cyan-300 inline-flex items-center gap-2 mt-3 no-underline">
+              <a href="#page-services" onclick="switchPage(event, 'services')"
+                class="text-cyan-400 text-sm font-semibold hover:text-cyan-300 inline-flex items-center gap-2 mt-3 no-underline">
                 <span>Explore Transport Network</span>
                 <i class="fa-solid fa-chevron-right text-xs"></i>
               </a>
             </div>
           </div>
 
-          <!-- Visual 3: Hygienic Kitchen, Workers' Dining & Residential Lounge -->
           <div class="kauri-card overflow-hidden flex flex-col reveal">
             <div class="facility-img-wrapper rounded-none border-0 border-b border-cyan-500/20 h-56">
-              <img
-                src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=85"
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=85"
                 alt="Hygienic kitchen, workers dining hall, and clean residential lounge"
-                onerror="this.src='https://placehold.co/800x500/091628/42d4fb?text=Workers+Dining+%26+Lounge'"
-              />
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#050d18]/90 text-cyan-300 text-xs font-bold border border-cyan-400/30">
+                onerror="this.src='https://placehold.co/800x500/091628/42d4fb?text=Workers+Dining+%26+Lounge'" />
+              <span
+                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#050d18]/90 text-cyan-300 text-xs font-bold border border-cyan-400/30">
                 Figure 3 • Workforce Welfare
               </span>
             </div>
@@ -884,10 +898,12 @@
               <div>
                 <h3 class="font-heading font-bold text-lg text-white mb-2">Hygienic Dining &amp; Residential Lounge</h3>
                 <p class="text-slate-300 text-sm leading-relaxed">
-                  Dedicated hygienic kitchen, spacious logistics workers' dining hall, and clean, sanitized residential living quarters supporting our 4,000+ personnel.
+                  Dedicated hygienic kitchen, spacious logistics workers' dining hall, and clean, sanitized residential
+                  living quarters supporting our 4,000+ personnel.
                 </p>
               </div>
-              <a href="#page-workforce" onclick="switchPage(event, 'workforce')" class="text-cyan-400 text-sm font-semibold hover:text-cyan-300 inline-flex items-center gap-2 mt-3 no-underline">
+              <a href="#page-workforce" onclick="switchPage(event, 'workforce')"
+                class="text-cyan-400 text-sm font-semibold hover:text-cyan-300 inline-flex items-center gap-2 mt-3 no-underline">
                 <span>Read Welfare &amp; Compliance Policy</span>
                 <i class="fa-solid fa-chevron-right text-xs"></i>
               </a>
@@ -897,7 +913,6 @@
       </div>
     </section>
 
-    <!-- Interactive Supply Chain & Storage Estimator Banner -->
     <section class="py-14">
       <div class="container px-4">
         <div class="kauri-card p-6 sm:p-10 border-cyan-400/35 reveal">
@@ -911,12 +926,16 @@
                 PLAN YOUR WAREHOUSING &amp; <span class="text-cyan-400">FLEET ALLOCATION</span>
               </h2>
               <p class="text-slate-300 text-sm sm:text-base mb-4">
-                Estimate pallet storage bays, container devanning crew allocation, and dedicated linehaul dispatch units for your commercial supply chain.
+                Estimate pallet storage bays, container devanning crew allocation, and dedicated linehaul dispatch units
+                for your commercial supply chain.
               </p>
               <div class="flex flex-wrap gap-3 text-xs text-slate-300">
-                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700"><i class="fa-solid fa-check text-cyan-400 mr-1"></i> Barcode Intake Scanning</span>
-                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700"><i class="fa-solid fa-check text-cyan-400 mr-1"></i> Cross-Dock Ready</span>
-                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700"><i class="fa-solid fa-check text-cyan-400 mr-1"></i> 500+ Fleet Dispatch</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700"><i
+                    class="fa-solid fa-check text-cyan-400 mr-1"></i> Barcode Intake Scanning</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700"><i
+                    class="fa-solid fa-check text-cyan-400 mr-1"></i> Cross-Dock Ready</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700"><i
+                    class="fa-solid fa-check text-cyan-400 mr-1"></i> 500+ Fleet Dispatch</span>
               </div>
             </div>
 
@@ -927,18 +946,22 @@
                     <label for="pallet-range" class="text-slate-300 font-medium">Estimated Monthly Pallet Volume</label>
                     <span id="pallet-output" class="text-cyan-400 font-bold">1,200 Pallets</span>
                   </div>
-                  <input type="range" id="pallet-range" min="100" max="10000" step="100" value="1200" class="w-full accent-[#42d4fb] cursor-pointer" oninput="updateCapacityPlanner()" />
+                  <input type="range" id="pallet-range" min="100" max="10000" step="100" value="1200"
+                    class="w-full accent-[#42d4fb] cursor-pointer" oninput="updateCapacityPlanner()" />
                 </div>
 
                 <div class="mb-4">
                   <div class="flex justify-between text-sm mb-1">
-                    <label for="container-range" class="text-slate-300 font-medium">Weekly Container Devanning &amp; Linehaul Loads</label>
+                    <label for="container-range" class="text-slate-300 font-medium">Weekly Container Devanning &amp;
+                      Linehaul Loads</label>
                     <span id="container-output" class="text-cyan-400 font-bold">15 Containers / wk</span>
                   </div>
-                  <input type="range" id="container-range" min="2" max="100" step="1" value="15" class="w-full accent-[#42d4fb] cursor-pointer" oninput="updateCapacityPlanner()" />
+                  <input type="range" id="container-range" min="2" max="100" step="1" value="15"
+                    class="w-full accent-[#42d4fb] cursor-pointer" oninput="updateCapacityPlanner()" />
                 </div>
 
-                <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-cyan-950/30 border border-cyan-400/20 text-center mb-4">
+                <div
+                  class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-cyan-950/30 border border-cyan-400/20 text-center mb-4">
                   <div>
                     <div class="text-[11px] text-slate-400 uppercase">Assigned Crew</div>
                     <div id="est-crew" class="font-bold text-white text-sm sm:text-base">18 Staff</div>
@@ -971,21 +994,21 @@
   <main id="page-services" class="spa-page">
     <section class="py-12 md:py-16">
       <div class="container px-4">
-        <!-- Page Header -->
         <div class="text-center max-w-3xl mx-auto mb-10">
           <div class="section-badge mb-3">
             <i class="fa-solid fa-warehouse"></i>
             <span>Comprehensive Warehousing &amp; Supply Chain Operations</span>
           </div>
-          <h1 class="font-display text-3xl sm:text-4xl text-white mb-3">
+          <h2 class="font-display text-3xl sm:text-4xl text-white mb-3">
             6 SPECIALIZED <span class="text-gradient-cyan">WAREHOUSING DIVISIONS</span> &amp; 500+ FLEET
-          </h1>
+          </h2>
           <p class="text-slate-300 text-sm sm:text-base">
-            Our warehousing facilities perform the full spectrum of modern industrial storage and fulfillment tasks. Each operational division follows structured workflows designed to protect cargo integrity, accelerate turnaround times, and maintain real-time stock visibility.
+            Our warehousing facilities perform the full spectrum of modern industrial storage and fulfillment tasks.
+            Each operational division follows structured workflows designed to protect cargo integrity, accelerate
+            turnaround times, and maintain real-time stock visibility.
           </p>
         </div>
 
-        <!-- Interactive Category Filter Bar -->
         <div class="flex flex-wrap justify-center gap-2 mb-10">
           <button class="filter-pill active" onclick="filterServices('all', this)">All 6 Divisions</button>
           <button class="filter-pill" onclick="filterServices('inbound', this)">Inbound &amp; Storage</button>
@@ -993,131 +1016,152 @@
           <button class="filter-pill" onclick="filterServices('control', this)">Auditing &amp; Cross-Dock</button>
         </div>
 
-        <!-- 6 Operational Divisions Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14" id="services-grid">
-          <!-- Division 1 -->
           <div class="kauri-card p-6 service-item" data-category="inbound">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION 01</span>
+              <span
+                class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION
+                01</span>
               <i class="fa-solid fa-dolly text-2xl text-cyan-400"></i>
             </div>
             <h3 class="font-heading font-bold text-xl text-white mb-3">Inbound Receiving &amp; Container Devanning</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-4">
-              Scheduled dock bay allocation, manual and mechanized container unloading, cargo sorting by SKU and batch, standard palletization, shrink-wrapping, and intake barcode scanning.
+              Scheduled dock bay allocation, manual and mechanized container unloading, cargo sorting by SKU and batch,
+              standard palletization, shrink-wrapping, and intake barcode scanning.
             </p>
             <div class="p-3 rounded-xl bg-[#050d18]/80 border border-slate-800">
-              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol</div>
+              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol
+              </div>
               <p class="text-xs text-slate-300 m-0">
-                Physical count verification against shipping manifests, immediate condition and damage inspection, and real-time warehouse intake registration.
+                Physical count verification against shipping manifests, immediate condition and damage inspection, and
+                real-time warehouse intake registration.
               </p>
             </div>
           </div>
 
-          <!-- Division 2 -->
           <div class="kauri-card p-6 service-item" data-category="inbound">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION 02</span>
+              <span
+                class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION
+                02</span>
               <i class="fa-solid fa-layer-group text-2xl text-cyan-400"></i>
             </div>
             <h3 class="font-heading font-bold text-xl text-white mb-3">High-Bay Racking &amp; Bulk Zone Storage</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-4">
-              Systematic put-away into high-bay selective pallet racking, floor-stacked bulk zones, and dedicated staging lanes organized by velocity, weight class, and handling profile.
+              Systematic put-away into high-bay selective pallet racking, floor-stacked bulk zones, and dedicated
+              staging lanes organized by velocity, weight class, and handling profile.
             </p>
             <div class="p-3 rounded-xl bg-[#050d18]/80 border border-slate-800">
-              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol</div>
+              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol
+              </div>
               <p class="text-xs text-slate-300 m-0">
-                Strict aisle clearance enforcement, rack load-limit compliance, location barcode confirmation, and clean, obstacle-free concrete floor maintenance.
+                Strict aisle clearance enforcement, rack load-limit compliance, location barcode confirmation, and
+                clean, obstacle-free concrete floor maintenance.
               </p>
             </div>
           </div>
 
-          <!-- Division 3 -->
           <div class="kauri-card p-6 service-item" data-category="fulfillment">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION 03</span>
+              <span
+                class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION
+                03</span>
               <i class="fa-solid fa-boxes-packing text-2xl text-cyan-400"></i>
             </div>
             <h3 class="font-heading font-bold text-xl text-white mb-3">Order Picking &amp; Fulfillment</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-4">
-              Full-pallet retrieval, case-level picking, and unit-level order assembly executed across multi-shift schedules using certified forklifts and material-handling equipment.
+              Full-pallet retrieval, case-level picking, and unit-level order assembly executed across multi-shift
+              schedules using certified forklifts and material-handling equipment.
             </p>
             <div class="p-3 rounded-xl bg-[#050d18]/80 border border-slate-800">
-              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol</div>
+              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol
+              </div>
               <p class="text-xs text-slate-300 m-0">
-                Pick-list cross-verification, batch sequence validation, and secondary supervisory checks prior to staging lane transfer.
+                Pick-list cross-verification, batch sequence validation, and secondary supervisory checks prior to
+                staging lane transfer.
               </p>
             </div>
           </div>
 
-          <!-- Division 4 -->
           <div class="kauri-card p-6 service-item" data-category="fulfillment">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION 04</span>
+              <span
+                class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION
+                04</span>
               <i class="fa-solid fa-tags text-2xl text-cyan-400"></i>
             </div>
             <h3 class="font-heading font-bold text-xl text-white mb-3">Value-Added Warehousing Services</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-4">
-              Custom repacking, product kitting, promotional bundling, barcode relabeling, carton reinforcement, pallet reconfiguration, and multi-SKU consignment consolidation.
+              Custom repacking, product kitting, promotional bundling, barcode relabeling, carton reinforcement, pallet
+              reconfiguration, and multi-SKU consignment consolidation.
             </p>
             <div class="p-3 rounded-xl bg-[#050d18]/80 border border-slate-800">
-              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol</div>
+              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol
+              </div>
               <p class="text-xs text-slate-300 m-0">
-                Client specification checklists, sample quality inspections, and secure pallet stabilization before outbound dispatch.
+                Client specification checklists, sample quality inspections, and secure pallet stabilization before
+                outbound dispatch.
               </p>
             </div>
           </div>
 
-          <!-- Division 5 -->
           <div class="kauri-card p-6 service-item" data-category="control">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION 05</span>
+              <span
+                class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION
+                05</span>
               <i class="fa-solid fa-clipboard-check text-2xl text-cyan-400"></i>
             </div>
             <h3 class="font-heading font-bold text-xl text-white mb-3">Inventory Control &amp; Cycle Auditing</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-4">
-              Scheduled daily cycle counts, stock reconciliation, batch/lot traceability, slow-moving stock reporting, and discrepancy investigation across all storage aisles.
+              Scheduled daily cycle counts, stock reconciliation, batch/lot traceability, slow-moving stock reporting,
+              and discrepancy investigation across all storage aisles.
             </p>
             <div class="p-3 rounded-xl bg-[#050d18]/80 border border-slate-800">
-              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol</div>
+              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol
+              </div>
               <p class="text-xs text-slate-300 m-0">
-                Structured audit trails, supervisory sign-off on stock adjustments, and disciplined shrinkage prevention controls.
+                Structured audit trails, supervisory sign-off on stock adjustments, and disciplined shrinkage prevention
+                controls.
               </p>
             </div>
           </div>
 
-          <!-- Division 6 -->
           <div class="kauri-card p-6 service-item" data-category="control">
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION 06</span>
+              <span
+                class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-display text-sm border border-cyan-400/30">DIVISION
+                06</span>
               <i class="fa-solid fa-truck-ramp-box text-2xl text-cyan-400"></i>
             </div>
             <h3 class="font-heading font-bold text-xl text-white mb-3">Outbound Staging &amp; Cross-Docking</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-4">
-              Route-sequenced load assembly in outbound staging bays, rapid cross-dock transfers for time-sensitive freight, manifest generation, and bay-door loading supervision.
+              Route-sequenced load assembly in outbound staging bays, rapid cross-dock transfers for time-sensitive
+              freight, manifest generation, and bay-door loading supervision.
             </p>
             <div class="p-3 rounded-xl bg-[#050d18]/80 border border-slate-800">
-              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol</div>
+              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Verification &amp; QC Protocol
+              </div>
               <p class="text-xs text-slate-300 m-0">
-                Seal verification, load-weight distribution checks, and formal driver handover documentation for every departing transport.
+                Seal verification, load-weight distribution checks, and formal driver handover documentation for every
+                departing transport.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Section 4 from PDF: Commercial Transport Fleet & Distribution Network (500+ Transports) -->
         <div class="kauri-card p-6 sm:p-8 lg:p-10 border-cyan-400/30">
           <div class="row align-items-center g-5">
             <div class="col-lg-6">
               <div class="facility-img-wrapper aspect-[16/10]">
-                <!-- Figure 2 Visual: Linehaul fleet at main logistics hub -->
-                <img
-                  src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1100&q=85"
+                <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1100&q=85"
                   alt="Figure 2: Commercial linehaul and distribution units from our 500+ transport fleet"
-                  onerror="this.src='https://placehold.co/900x560/091628/42d4fb?text=500%2B+Commercial+Transport+Fleet'"
-                />
+                  onerror="this.src='https://placehold.co/900x560/091628/42d4fb?text=500%2B+Commercial+Transport+Fleet'" />
                 <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[#050d18]/90 border border-cyan-400/30">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 block">Figure 2 • Commercial Transport Fleet</span>
-                  <span class="text-xs text-slate-200">500+ linehaul and distribution units staged at the main logistics hub for scheduled dispatch.</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 block">Figure 2 • Commercial
+                    Transport Fleet</span>
+                  <span class="text-xs text-slate-200">500+ linehaul and distribution units staged at the main logistics
+                    hub for scheduled dispatch.</span>
                 </div>
               </div>
             </div>
@@ -1131,7 +1175,8 @@
                 COMMERCIAL TRANSPORT FLEET &amp; <span class="text-cyan-400">DISTRIBUTION NETWORK</span>
               </h2>
               <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                Integrating warehousing directly with road transport enables tight schedule control, reduced dwell times at loading bays, and accountable freight custody from origin to destination.
+                Integrating warehousing directly with road transport enables tight schedule control, reduced dwell times
+                at loading bays, and accountable freight custody from origin to destination.
               </p>
 
               <div class="space-y-3">
@@ -1139,7 +1184,8 @@
                   <i class="fa-solid fa-route text-cyan-400 mt-1"></i>
                   <div>
                     <h4 class="font-bold text-white text-sm mb-1">Dedicated Linehaul &amp; Inter-Regional Freight</h4>
-                    <p class="text-xs text-slate-300 m-0">High-capacity heavy transport units operating scheduled trunk routes between major commercial centers, ports, and regional depots.</p>
+                    <p class="text-xs text-slate-300 m-0">High-capacity heavy transport units operating scheduled trunk
+                      routes between major commercial centers, ports, and regional depots.</p>
                   </div>
                 </div>
 
@@ -1147,7 +1193,8 @@
                   <i class="fa-solid fa-anchor text-cyan-400 mt-1"></i>
                   <div>
                     <h4 class="font-bold text-white text-sm mb-1">Port &amp; Container Haulage Integration</h4>
-                    <p class="text-xs text-slate-300 m-0">Coordinated container transport linking port terminals directly with our container devanning bays to minimize demurrage.</p>
+                    <p class="text-xs text-slate-300 m-0">Coordinated container transport linking port terminals
+                      directly with our container devanning bays to minimize demurrage.</p>
                   </div>
                 </div>
 
@@ -1155,15 +1202,18 @@
                   <i class="fa-solid fa-clock text-cyan-400 mt-1"></i>
                   <div>
                     <h4 class="font-bold text-white text-sm mb-1">Scheduled Dock-to-Door Dispatch</h4>
-                    <p class="text-xs text-slate-300 m-0">Synchronized loading bay appointments matching warehouse picking completion with fleet departure windows for reliable on-time delivery.</p>
+                    <p class="text-xs text-slate-300 m-0">Synchronized loading bay appointments matching warehouse
+                      picking completion with fleet departure windows for reliable on-time delivery.</p>
                   </div>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-[#050d18]/75 border border-cyan-500/20 flex items-start gap-3">
                   <i class="fa-solid fa-wrench text-cyan-400 mt-1"></i>
                   <div>
-                    <h4 class="font-bold text-white text-sm mb-1">Preventive Fleet Maintenance &amp; Driver Standards</h4>
-                    <p class="text-xs text-slate-300 m-0">Routine mechanical inspections, safety compliance checks, and qualified commercial drivers across all 500+ transports.</p>
+                    <h4 class="font-bold text-white text-sm mb-1">Preventive Fleet Maintenance &amp; Driver Standards
+                    </h4>
+                    <p class="text-xs text-slate-300 m-0">Routine mechanical inspections, safety compliance checks, and
+                      qualified commercial drivers across all 500+ transports.</p>
                   </div>
                 </div>
               </div>
@@ -1180,28 +1230,31 @@
   <main id="page-workforce" class="spa-page">
     <section class="py-12 md:py-16">
       <div class="container px-4">
-        <!-- Corporate History & Strategic Consolidation -->
         <div class="text-center max-w-3xl mx-auto mb-12">
           <div class="section-badge mb-3">
             <i class="fa-solid fa-building-shield"></i>
             <span>Corporate Profile, Workforce Welfare &amp; Workplace Safety</span>
           </div>
-          <h1 class="font-display text-3xl sm:text-4xl text-white mb-3">
+          <h2 class="font-display text-3xl sm:text-4xl text-white mb-3">
             ABOUT KAURI KEEP, <span class="text-gradient-cyan">WORKFORCE WELFARE &amp; SAFETY</span>
-          </h1>
+          </h2>
           <p class="text-slate-300 text-sm sm:text-base">
-            On <strong class="text-cyan-300">15 December 2022</strong>, Kauri Keep Logistics &amp; Warehousing Limited formally transferred and consolidated its core operations into our current high-capacity logistics and warehousing facility—unifying storage hubs, fleet marshaling yards, and workforce support infrastructure.
+            On <strong class="text-cyan-300">15 December 2022</strong>, Kauri Keep Logistics &amp; Warehousing Limited
+            formally transferred and consolidated its core operations into our current high-capacity logistics and
+            warehousing facility—unifying storage hubs, fleet marshaling yards, and workforce support infrastructure.
           </p>
         </div>
 
-        <!-- Enterprise Capacity & Key Organizational Benchmarks Table (Section 2 of PDF) -->
         <div class="kauri-card overflow-hidden mb-14">
           <div class="p-5 sm:p-6 border-b border-cyan-500/20 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-heading font-bold text-xl text-white mb-1">Enterprise Capacity &amp; Organizational Benchmarks</h2>
-              <p class="text-xs sm:text-sm text-slate-400 m-0">Verified operational scale, organizational milestones, and compliance standing</p>
+              <h2 class="font-heading font-bold text-xl text-white mb-1">Enterprise Capacity &amp; Organizational
+                Benchmarks</h2>
+              <p class="text-xs sm:text-sm text-slate-400 m-0">Verified operational scale, organizational milestones,
+                and compliance standing</p>
             </div>
-            <span class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+            <span
+              class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
               <i class="fa-solid fa-circle-check mr-1"></i> Official Accredited Register
             </span>
           </div>
@@ -1219,55 +1272,60 @@
                 <tr>
                   <td class="font-bold text-white">Current Facility Transfer</td>
                   <td><span class="text-cyan-300 font-bold">15 December 2022</span></td>
-                  <td>Formal transfer and consolidation of operations into our centralized logistics and warehousing complex, integrating storage aisles, loading docks, and fleet dispatch yards.</td>
+                  <td>Formal transfer and consolidation of operations into our centralized logistics and warehousing
+                    complex, integrating storage aisles, loading docks, and fleet dispatch yards.</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-white">Total Active Workforce</td>
                   <td><span class="text-cyan-300 font-bold">4,000+ Labour Personnel</span></td>
-                  <td>Multi-shift operational teams comprising general warehouse operatives, container unloading crews, reach-truck and forklift drivers, inventory controllers, packers, and floor supervisors.</td>
+                  <td>Multi-shift operational teams comprising general warehouse operatives, container unloading crews,
+                    reach-truck and forklift drivers, inventory controllers, packers, and floor supervisors.</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-white">Commercial Transport Fleet</td>
                   <td><span class="text-cyan-300 font-bold">500+ Transports</span></td>
-                  <td>Dedicated fleet of linehaul trucks, regional distribution vehicles, and container haulage units delivering synchronized dock-to-destination freight movement.</td>
+                  <td>Dedicated fleet of linehaul trucks, regional distribution vehicles, and container haulage units
+                    delivering synchronized dock-to-destination freight movement.</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-white">Accreditation Standing</td>
                   <td><span class="text-emerald-400 font-bold">Accredited &amp; Affiliated</span></td>
-                  <td>Officially affiliated with the accredited company list, confirming audited adherence to statutory employment rules, workplace safety, and ethical corporate governance.</td>
+                  <td>Officially affiliated with the accredited company list, confirming audited adherence to statutory
+                    employment rules, workplace safety, and ethical corporate governance.</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-white">Employment &amp; Welfare Policy</td>
                   <td><span class="text-emerald-400 font-bold">100% Labour Law Compliant</span></td>
-                  <td>Full statutory wage and overtime compliance paired with clean, well-maintained accommodation and hygienic daily meal services for workers.</td>
+                  <td>Full statutory wage and overtime compliance paired with clean, well-maintained accommodation and
+                    hygienic daily meal services for workers.</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-white">Official HR &amp; Corporate Contact</td>
                   <td>
-                    <a href="mailto:hr@kaurikeep.co.nz" class="text-cyan-300 font-bold hover:underline block">hr@kaurikeep.co.nz</a>
+                    <a href="mailto:hr@kaurikeep.co.nz"
+                      class="text-cyan-300 font-bold hover:underline block">hr@kaurikeep.co.nz</a>
                     <a href="tel:+642040175618" class="text-slate-300 text-xs hover:text-cyan-300">+64 20 4017 5618</a>
                   </td>
-                  <td>Dedicated administrative and human resources correspondence channel for commercial inquiries, accreditation verification, and workforce coordination.</td>
+                  <td>Dedicated administrative and human resources correspondence channel for commercial inquiries,
+                    accreditation verification, and workforce coordination.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Section 5 of PDF: Workforce Structure, Labour Law Compliance & Welfare Facilities -->
         <div class="kauri-card p-6 sm:p-8 lg:p-10 mb-14 border-cyan-400/30">
           <div class="row align-items-center g-5">
             <div class="col-lg-6 order-lg-2">
               <div class="facility-img-wrapper aspect-[16/10]">
-                <!-- Figure 3 Visual: Hygienic Kitchen, Logistics Workers' Dining & Residential Lounge -->
-                <img
-                  src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=85"
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=85"
                   alt="Figure 3: Hygienic kitchen, spacious workers dining hall, and clean residential lounge"
-                  onerror="this.src='https://placehold.co/900x560/091628/42d4fb?text=Logistics+Workers+Dining+%26+Hygienic+Kitchen'"
-                />
+                  onerror="this.src='https://placehold.co/900x560/091628/42d4fb?text=Logistics+Workers+Dining+%26+Hygienic+Kitchen'" />
                 <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[#050d18]/90 border border-cyan-400/30">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 block">Figure 3 • Logistics Workers' Dining &amp; Hygienic Kitchen</span>
-                  <span class="text-xs text-slate-200">Spacious workers' dining hall, hygienic kitchen, and clean residential lounge maintained for our 4,000+ workforce.</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 block">Figure 3 • Logistics
+                    Workers' Dining &amp; Hygienic Kitchen</span>
+                  <span class="text-xs text-slate-200">Spacious workers' dining hall, hygienic kitchen, and clean
+                    residential lounge maintained for our 4,000+ workforce.</span>
                 </div>
               </div>
             </div>
@@ -1281,35 +1339,44 @@
                 4,000+ PERSONNEL SUPPORTED BY <span class="text-cyan-400">DIGNITY &amp; CARE</span>
               </h2>
               <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                As an accredited company affiliated with the official accredited company list, Kauri Keep Logistics &amp; Warehousing Limited enforces strict statutory compliance, fair remuneration, and comprehensive residential welfare standards.
+                As an accredited company affiliated with the official accredited company list, Kauri Keep Logistics
+                &amp; Warehousing Limited enforces strict statutory compliance, fair remuneration, and comprehensive
+                residential welfare standards.
               </p>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="p-3.5 rounded-xl bg-[#050d18]/80 border border-cyan-500/20">
-                  <div class="text-cyan-400 font-bold text-sm mb-1"><i class="fa-solid fa-file-contract mr-1.5"></i> Statutory Remuneration</div>
-                  <p class="text-xs text-slate-300 m-0">All wages, shift allowances, overtime rates, and leave entitlements administered strictly under national labour laws.</p>
+                  <div class="text-cyan-400 font-bold text-sm mb-1"><i class="fa-solid fa-file-contract mr-1.5"></i>
+                    Statutory Remuneration</div>
+                  <p class="text-xs text-slate-300 m-0">All wages, shift allowances, overtime rates, and leave
+                    entitlements administered strictly under national labour laws.</p>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-[#050d18]/80 border border-cyan-500/20">
-                  <div class="text-cyan-400 font-bold text-sm mb-1"><i class="fa-solid fa-bed mr-1.5"></i> Hygienic Accommodation</div>
-                  <p class="text-xs text-slate-300 m-0">Well-ventilated, regularly sanitized staff living quarters with clean sleeping areas, washrooms, and common lounges.</p>
+                  <div class="text-cyan-400 font-bold text-sm mb-1"><i class="fa-solid fa-bed mr-1.5"></i> Hygienic
+                    Accommodation</div>
+                  <p class="text-xs text-slate-300 m-0">Well-ventilated, regularly sanitized staff living quarters with
+                    clean sleeping areas, washrooms, and common lounges.</p>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-[#050d18]/80 border border-cyan-500/20">
-                  <div class="text-cyan-400 font-bold text-sm mb-1"><i class="fa-solid fa-utensils mr-1.5"></i> Nutritious Daily Meals</div>
-                  <p class="text-xs text-slate-300 m-0">Dedicated hygienic kitchen and dining facilities serving fresh, balanced, and wholesome meals under food-safety standards.</p>
+                  <div class="text-cyan-400 font-bold text-sm mb-1"><i class="fa-solid fa-utensils mr-1.5"></i>
+                    Nutritious Daily Meals</div>
+                  <p class="text-xs text-slate-300 m-0">Dedicated hygienic kitchen and dining facilities serving fresh,
+                    balanced, and wholesome meals under food-safety standards.</p>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-[#050d18]/80 border border-cyan-500/20">
-                  <div class="text-cyan-400 font-bold text-sm mb-1"><i class="fa-solid fa-sitemap mr-1.5"></i> Structured Role Teams</div>
-                  <p class="text-xs text-slate-300 m-0">Clear division across receiving crews, racking operators, certified forklift drivers, pick-pack teams, and shift leads.</p>
+                  <div class="text-cyan-400 font-bold text-sm mb-1"><i class="fa-solid fa-sitemap mr-1.5"></i>
+                    Structured Role Teams</div>
+                  <p class="text-xs text-slate-300 m-0">Clear division across receiving crews, racking operators,
+                    certified forklift drivers, pick-pack teams, and shift leads.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Section 6 of PDF: Workplace Health, Safety & Quality Governance -->
         <div class="mb-6">
           <div class="text-center max-w-3xl mx-auto mb-10">
             <div class="section-badge mb-3">
@@ -1320,55 +1387,66 @@
               WORKPLACE HEALTH, <span class="text-cyan-400">SAFETY &amp; QUALITY</span> PROTOCOLS
             </h2>
             <p class="text-slate-300 text-sm">
-              Across every aisle, loading dock, and fleet yard, Kauri Keep Logistics &amp; Warehousing Limited enforces standardized safety and quality protocols.
+              Across every aisle, loading dock, and fleet yard, Kauri Keep Logistics &amp; Warehousing Limited enforces
+              standardized safety and quality protocols.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="kauri-card p-6 flex items-start gap-4">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-xl shrink-0">
+              <div
+                class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-xl shrink-0">
                 <i class="fa-solid fa-vest"></i>
               </div>
               <div>
-                <h3 class="font-heading font-bold text-lg text-white mb-2">1. Mandatory Safety Induction &amp; PPE Compliance</h3>
+                <h3 class="font-heading font-bold text-lg text-white mb-2">1. Mandatory Safety Induction &amp; PPE
+                  Compliance</h3>
                 <p class="text-slate-300 text-sm leading-relaxed mb-0">
-                  All personnel receive comprehensive site safety orientation and high-visibility personal protective equipment (PPE), safety footwear, and task-specific protective gear prior to floor assignment.
+                  All personnel receive comprehensive site safety orientation and high-visibility personal protective
+                  equipment (PPE), safety footwear, and task-specific protective gear prior to floor assignment.
                 </p>
               </div>
             </div>
 
             <div class="kauri-card p-6 flex items-start gap-4">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-xl shrink-0">
+              <div
+                class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-xl shrink-0">
                 <i class="fa-solid fa-id-card-clip"></i>
               </div>
               <div>
                 <h3 class="font-heading font-bold text-lg text-white mb-2">2. Certified Equipment Operation</h3>
                 <p class="text-slate-300 text-sm leading-relaxed mb-0">
-                  Forklifts, reach trucks, pallet jacks, and hydraulic dock levelers are operated exclusively by licensed, trained personnel following mandatory daily pre-start mechanical safety checklists.
+                  Forklifts, reach trucks, pallet jacks, and hydraulic dock levelers are operated exclusively by
+                  licensed, trained personnel following mandatory daily pre-start mechanical safety checklists.
                 </p>
               </div>
             </div>
 
             <div class="kauri-card p-6 flex items-start gap-4">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-xl shrink-0">
+              <div
+                class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-xl shrink-0">
                 <i class="fa-solid fa-person-walking-dashed-line-arrow-right"></i>
               </div>
               <div>
                 <h3 class="font-heading font-bold text-lg text-white mb-2">3. Pedestrian &amp; Traffic Segregation</h3>
                 <p class="text-slate-300 text-sm leading-relaxed mb-0">
-                  Clearly marked floor walkways, high-visibility aisle signage, physical safety barriers, and dock-lock procedures separate foot traffic from active material-handling machinery and reversing transports.
+                  Clearly marked floor walkways, high-visibility aisle signage, physical safety barriers, and dock-lock
+                  procedures separate foot traffic from active material-handling machinery and reversing transports.
                 </p>
               </div>
             </div>
 
             <div class="kauri-card p-6 flex items-start gap-4">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-xl shrink-0">
+              <div
+                class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-xl shrink-0">
                 <i class="fa-solid fa-user-shield"></i>
               </div>
               <div>
-                <h3 class="font-heading font-bold text-lg text-white mb-2">4. Continuous Floor Supervision &amp; Incident Prevention</h3>
+                <h3 class="font-heading font-bold text-lg text-white mb-2">4. Continuous Floor Supervision &amp;
+                  Incident Prevention</h3>
                 <p class="text-slate-300 text-sm leading-relaxed mb-0">
-                  Dedicated shift supervisors and safety officers conduct ongoing floor inspections, housekeeping audits, and daily toolbox safety briefings to maintain clean, hazard-free operations.
+                  Dedicated shift supervisors and safety officers conduct ongoing floor inspections, housekeeping
+                  audits, and daily toolbox safety briefings to maintain clean, hazard-free operations.
                 </p>
               </div>
             </div>
@@ -1389,67 +1467,76 @@
             <i class="fa-solid fa-address-book"></i>
             <span>Corporate Directory &amp; Official Inquiries</span>
           </div>
-          <h1 class="font-display text-3xl sm:text-4xl text-white mb-3">
+          <h2 class="font-display text-3xl sm:text-4xl text-white mb-3">
             CONTACT <span class="text-gradient-cyan">KAURI KEEP LOGISTICS</span>
-          </h1>
+          </h2>
           <p class="text-slate-300 text-sm sm:text-base">
-            For commercial warehousing contracts, freight transport scheduling, accreditation verification, or human resources correspondence, reach out directly to our corporate office.
+            For commercial warehousing contracts, freight transport scheduling, accreditation verification, or human
+            resources correspondence, reach out directly to our corporate office.
           </p>
         </div>
 
         <div class="row g-5">
-          <!-- Left Column: Official Corporate Directory & Quick Contact Cards -->
           <div class="col-lg-5">
             <div class="space-y-4">
-              <!-- Official Email Card -->
               <div class="kauri-card p-5 border-cyan-400/35">
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl shrink-0">
+                    <div
+                      class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl shrink-0">
                       <i class="fa-solid fa-envelope-open-text"></i>
                     </div>
                     <div>
-                      <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold block">Official Corporate &amp; HR Email</span>
-                      <a href="mailto:hr@kaurikeep.co.nz" class="text-lg font-bold text-white hover:text-cyan-300 transition no-underline break-all">
+                      <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold block">Official Corporate
+                        &amp; HR Email</span>
+                      <a href="mailto:hr@kaurikeep.co.nz"
+                        class="text-lg font-bold text-white hover:text-cyan-300 transition no-underline break-all">
                         hr@kaurikeep.co.nz
                       </a>
                     </div>
                   </div>
-                  <button onclick="copyText('hr@kaurikeep.co.nz', 'Official Email')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-xs font-semibold border border-cyan-500/30 transition" title="Copy Email">
+                  <button type="button" onclick="copyText('hr@kaurikeep.co.nz', 'Official Email')"
+                    class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-xs font-semibold border border-cyan-500/30 transition"
+                    title="Copy Email">
                     <i class="fa-regular fa-copy"></i> Copy
                   </button>
                 </div>
               </div>
 
-              <!-- Official Phone / WhatsApp Card -->
               <div class="kauri-card p-5 border-cyan-400/35">
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl shrink-0">
+                    <div
+                      class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl shrink-0">
                       <i class="fa-solid fa-phone-volume"></i>
                     </div>
                     <div>
-                      <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold block">Direct Corporate &amp; HR Line</span>
-                      <a href="tel:+642040175618" class="text-lg font-bold text-white hover:text-cyan-300 transition no-underline">
+                      <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold block">Direct Corporate
+                        &amp; HR Line</span>
+                      <a href="tel:+642040175618"
+                        class="text-lg font-bold text-white hover:text-cyan-300 transition no-underline">
                         +64 20 4017 5618
                       </a>
                     </div>
                   </div>
-                  <button onclick="copyText('+642040175618', 'Phone Number')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-xs font-semibold border border-cyan-500/30 transition" title="Copy Phone Number">
+                  <button type="button" onclick="copyText('+642040175618', 'Phone Number')"
+                    class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-xs font-semibold border border-cyan-500/30 transition"
+                    title="Copy Phone Number">
                     <i class="fa-regular fa-copy"></i> Copy
                   </button>
                 </div>
                 <div class="mt-3 pt-3 border-t border-slate-800 flex flex-wrap gap-2">
-                  <a href="tel:+642040175618" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/25 transition no-underline">
+                  <a href="tel:+642040175618"
+                    class="px-3 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/25 transition no-underline">
                     <i class="fa-solid fa-phone mr-1"></i> Call Now
                   </a>
-                  <a href="https://wa.me/642040175618" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition no-underline">
+                  <a href="https://wa.me/642040175618" target="_blank" rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition no-underline">
                     <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Dispatch
                   </a>
                 </div>
               </div>
 
-              <!-- Registered Corporate Directory Summary (Section 7 of PDF) -->
               <div class="kauri-card p-5">
                 <h3 class="font-heading font-bold text-base text-white mb-3 pb-2 border-b border-slate-800">
                   <i class="fa-solid fa-building text-cyan-400 mr-2"></i>Registered Corporate Summary
@@ -1484,89 +1571,115 @@
             </div>
           </div>
 
-          <!-- Right Column: Interactive Inquiry Form -->
-    <div class="col-lg-7">
-  <div class="kauri-card p-6 sm:p-8 border-cyan-400/35">
-    <h2 class="font-display text-xl sm:text-2xl text-white mb-2">
-      SEND CORPORATE OR <span class="text-cyan-400">HR DISPATCH INQUIRY</span>
-    </h2>
-    <p class="text-slate-400 text-sm mb-5">
-      Complete the form below to coordinate directly with our Corporate Administration &amp; Human Resources desk (<span class="text-cyan-300">hr@kaurikeep.co.nz</span>).
-    </p>
+          <div class="col-lg-7">
+            <div class="kauri-card p-6 sm:p-8 border-cyan-400/35">
+              <h2 class="font-display text-xl sm:text-2xl text-white mb-2">
+                SEND CORPORATE OR <span class="text-cyan-400">HR DISPATCH INQUIRY</span>
+              </h2>
+              <p class="text-slate-400 text-sm mb-5">
+                Complete the form below to coordinate directly with our Corporate Administration &amp; Human Resources
+                desk (<span class="text-cyan-300">hr@kaurikeep.co.nz</span>).
+              </p>
 
-    <form id="kauri-contact-form" class="space-y-4">
-      <div class="row g-3">
-        <div class="col-md-6">
-          <label for="sender-name" class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Full Name *</label>
-          <input type="text" id="sender-name" name="full_name" required class="form-control kauri-input" placeholder="e.g. Liam Mercer" />
+              <form id="kauri-contact-form" class="space-y-4">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="sender-name"
+                      class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Full Name *</label>
+                    <input type="text" id="sender-name" name="full_name" required class="form-control kauri-input"
+                      placeholder="e.g. Liam Mercer" />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="sender-company"
+                      class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Company /
+                      Organization</label>
+                    <input type="text" id="sender-company" name="company" class="form-control kauri-input"
+                      placeholder="e.g. Pacific Retail Group NZ" />
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="sender-email"
+                      class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Email Address
+                      *</label>
+                    <input type="email" id="sender-email" name="email" required class="form-control kauri-input"
+                      placeholder="name@company.co.nz" />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="sender-phone"
+                      class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Phone Number
+                      *</label>
+                    <input type="tel" id="sender-phone" name="phone" required class="form-control kauri-input"
+                      placeholder="+64 21 000 0000" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="inquiry-type"
+                    class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Inquiry Department
+                    *</label>
+                  <select id="inquiry-type" name="inquiry_type" class="form-select kauri-input">
+                    <option value="Commercial Warehousing & Pallet Storage">Commercial Warehousing &amp; High-Bay
+                      Storage</option>
+                    <option value="500+ Fleet Freight & Container Haulage">500+ Fleet Freight &amp; Port Container
+                      Haulage</option>
+                    <option value="Accreditation & Statutory Compliance Verification">Accreditation &amp; Statutory
+                      Compliance Verification</option>
+                    <option value="Human Resources & Workforce Coordination">Human Resources &amp; Workforce
+                      Coordination (4,000+ Staff)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="inquiry-message"
+                    class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Operational
+                    Requirements / Message *</label>
+                  <textarea id="inquiry-message" name="message" rows="4" required class="form-control kauri-input"
+                    placeholder="Describe your pallet storage volume, container devanning schedule, transport routes, or HR inquiry..."></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <button id="submit-inquiry-btn" type="submit" class="btn-kauri-primary">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Submit Official Inquiry</span>
+                  </button>
+
+                  <a id="direct-mailto-btn"
+                    href="mailto:hr@kaurikeep.co.nz?subject=Corporate%20Inquiry%20-%20Kauri%20Keep%20Logistics"
+                    class="btn-kauri-outline text-sm">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Open in Mail App</span>
+                  </a>
+                </div>
+
+                <p id="form-feedback" class="text-sm mt-3 text-slate-300" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
         </div>
-        <div class="col-md-6">
-          <label for="sender-company" class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Company / Organization</label>
-          <input type="text" id="sender-company" name="company" class="form-control kauri-input" placeholder="e.g. Pacific Retail Group NZ" />
-        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="row g-3">
-        <div class="col-md-6">
-          <label for="sender-email" class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Email Address *</label>
-          <input type="email" id="sender-email" name="email" required class="form-control kauri-input" placeholder="name@company.co.nz" />
-        </div>
-        <div class="col-md-6">
-          <label for="sender-phone" class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Phone Number *</label>
-          <input type="tel" id="sender-phone" name="phone" required class="form-control kauri-input" placeholder="+64 21 000 0000" />
-        </div>
-      </div>
-
-      <div>
-        <label for="inquiry-type" class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Inquiry Department *</label>
-        <select id="inquiry-type" name="inquiry_type" class="form-select kauri-input">
-          <option value="Commercial Warehousing & Pallet Storage">Commercial Warehousing &amp; High-Bay Storage</option>
-          <option value="500+ Fleet Freight & Container Haulage">500+ Fleet Freight &amp; Port Container Haulage</option>
-          <option value="Accreditation & Statutory Compliance Verification">Accreditation &amp; Statutory Compliance Verification</option>
-          <option value="Human Resources & Workforce Coordination">Human Resources &amp; Workforce Coordination (4,000+ Staff)</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="inquiry-message" class="form-label text-xs font-bold uppercase tracking-wider text-slate-300">Operational Requirements / Message *</label>
-        <textarea id="inquiry-message" name="message" rows="4" required class="form-control kauri-input" placeholder="Describe your pallet storage volume, container devanning schedule, transport routes, or HR inquiry..."></textarea>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <button id="submit-inquiry-btn" type="submit" class="btn-kauri-primary">
-          <i class="fa-solid fa-paper-plane"></i>
-          <span>Submit Official Inquiry</span>
-        </button>
-
-        <a id="direct-mailto-btn" href="mailto:hr@kaurikeep.co.nz?subject=Corporate%20Inquiry%20-%20Kauri%20Keep%20Logistics" class="btn-kauri-outline text-sm">
-          <i class="fa-solid fa-envelope"></i>
-          <span>Open in Mail App</span>
-        </a>
-      </div>
-
-      <p id="form-feedback" class="text-sm mt-3 text-slate-300" aria-live="polite"></p>
-    </form>
-  </div>
-</div>
   <!-- ========================================================================
-       FOOTER (Unified across all 4 pages)
+       FOOTER
        ======================================================================== -->
   <footer class="bg-[#030811] border-t border-cyan-500/20 pt-12 pb-8 mt-8">
     <div class="container px-4">
       <div class="row g-4 pb-8 border-b border-slate-800/80">
         <div class="col-lg-5">
           <div class="flex items-center gap-3 mb-3">
-            <img
-              src="assets/download.png"
-              alt="Kauri Keep Logo"
-              class="w-36 h-auto object-contain"
-              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 95%22%3E%3Cdefs%3E%3ClinearGradient id=%22g2%22 x1=%220%25%22 y1=%22100%25%22 x2=%22100%25%22 y2=%220%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%230b6fb8%22/%3E%3Cstop offset=%2255%25%22 stop-color=%22%23269bd6%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%2342d4fb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform=%22translate(105,4)%22%3E%3Cpath d=%22M25 2 L44 7 L44 24 C44 37 35 46 25 51 C15 46 6 37 6 24 L6 7 Z%22 fill=%22none%22 stroke=%22url(%23g2)%22 stroke-width=%224.2%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M2 40 C16 38 28 24 41 11 M31 10 L43 9 L42 21%22 fill=%22none%22 stroke=%22url(%23g2)%22 stroke-width=%224.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M28 29 L41 42%22 stroke=%22url(%23g2)%22 stroke-width=%224.5%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Ctext x=%22130%22 y=%2274%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial Black, sans-serif%22 font-weight=%22900%22 font-size=%2219%22 letter-spacing=%221.5%22%3EKAURI KEEP%3C/text%3E%3Ctext x=%22130%22 y=%2289%22 text-anchor=%22middle%22 fill=%22%2342d4fb%22 font-family=%22Arial, sans-serif%22 font-weight=%22700%22 font-size=%2210.5%22 letter-spacing=%222.5%22%3EKEEP LOGISTICS%3C/text%3E%3C/svg%3E';"
-            />
+            <img src="assets/download.png" alt="Kauri Keep Logo" class="w-36 h-auto object-contain"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 95%22%3E%3Cdefs%3E%3ClinearGradient id=%22g2%22 x1=%220%25%22 y1=%22100%25%22 x2=%22100%25%22 y2=%220%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%230b6fb8%22/%3E%3Cstop offset=%2255%25%22 stop-color=%22%23269bd6%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%2342d4fb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform=%22translate(105,4)%22%3E%3Cpath d=%22M25 2 L44 7 L44 24 C44 37 35 46 25 51 C15 46 6 37 6 24 L6 7 Z%22 fill=%22none%22 stroke=%22url(%23g2)%22 stroke-width=%224.2%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M2 40 C16 38 28 24 41 11 M31 10 L43 9 L42 21%22 fill=%22none%22 stroke=%22url(%23g2)%22 stroke-width=%224.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M28 29 L41 42%22 stroke=%22url(%23g2)%22 stroke-width=%224.5%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Ctext x=%22130%22 y=%2274%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial Black, sans-serif%22 font-weight=%22900%22 font-size=%2219%22 letter-spacing=%221.5%22%3EKAURI KEEP%3C/text%3E%3Ctext x=%22130%22 y=%2289%22 text-anchor=%22middle%22 fill=%22%2342d4fb%22 font-family=%22Arial, sans-serif%22 font-weight=%22700%22 font-size=%2210.5%22 letter-spacing=%222.5%22%3EKEEP LOGISTICS%3C/text%3E%3C/svg%3E';" />
           </div>
           <p class="text-slate-400 text-sm leading-relaxed max-w-md mb-4">
-            Kauri Keep Logistics &amp; Warehousing Limited — End-to-End Commercial Warehousing, Supply Chain Operations &amp; High-Capacity Freight Distribution backed by 4,000+ personnel and 500+ commercial transports.
+            Kauri Keep Logistics &amp; Warehousing Limited — End-to-End Commercial Warehousing, Supply Chain
+            Operations &amp; High-Capacity Freight Distribution backed by 4,000+ personnel and 500+ commercial
+            transports.
           </p>
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold">
             <i class="fa-solid fa-shield-check"></i>
             <span>Consolidated Facility Since 15 December 2022</span>
           </div>
@@ -1575,10 +1688,17 @@
         <div class="col-6 col-md-4 col-lg-3">
           <h4 class="font-display text-sm text-white uppercase tracking-wider mb-3">Quick Navigation</h4>
           <ul class="space-y-2 text-sm p-0 m-0 list-none">
-            <li><a href="#page-home" onclick="switchPage(event, 'home')" class="text-slate-400 hover:text-cyan-300 transition no-underline">Home Overview</a></li>
-            <li><a href="#page-services" onclick="switchPage(event, 'services')" class="text-slate-400 hover:text-cyan-300 transition no-underline">Warehousing &amp; Fleet Services</a></li>
-            <li><a href="#page-workforce" onclick="switchPage(event, 'workforce')" class="text-slate-400 hover:text-cyan-300 transition no-underline">About, Workforce &amp; Safety</a></li>
-            <li><a href="#page-contact" onclick="switchPage(event, 'contact')" class="text-slate-400 hover:text-cyan-300 transition no-underline">Contact &amp; HR Directory</a></li>
+            <li><a href="#page-home" onclick="switchPage(event, 'home')"
+                class="text-slate-400 hover:text-cyan-300 transition no-underline">Home Overview</a></li>
+            <li><a href="#page-services" onclick="switchPage(event, 'services')"
+                class="text-slate-400 hover:text-cyan-300 transition no-underline">Warehousing &amp; Fleet
+                Services</a></li>
+            <li><a href="#page-workforce" onclick="switchPage(event, 'workforce')"
+                class="text-slate-400 hover:text-cyan-300 transition no-underline">About, Workforce &amp;
+                Safety</a></li>
+            <li><a href="#page-contact" onclick="switchPage(event, 'contact')"
+                class="text-slate-400 hover:text-cyan-300 transition no-underline">Contact &amp; HR
+                Directory</a></li>
           </ul>
         </div>
 
@@ -1587,7 +1707,8 @@
           <ul class="space-y-2.5 text-sm p-0 m-0 list-none text-slate-300">
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-envelope text-cyan-400"></i>
-              <a href="mailto:hr@kaurikeep.co.nz" class="text-slate-300 hover:text-cyan-300 no-underline">hr@kaurikeep.co.nz</a>
+              <a href="mailto:hr@kaurikeep.co.nz"
+                class="text-slate-300 hover:text-cyan-300 no-underline">hr@kaurikeep.co.nz</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-phone text-cyan-400"></i>
@@ -1602,18 +1723,22 @@
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p class="m-0">&copy; <span id="current-year"></span> Kauri Keep Logistics &amp; Warehousing Limited. All Rights Reserved.</p>
-        <p class="m-0">Issued by: Corporate Administration &amp; Human Resources (<span class="text-cyan-400">hr@kaurikeep.co.nz</span>)</p>
+        <p class="m-0">&copy; <span id="current-year"></span> Kauri Keep Logistics &amp; Warehousing Limited. All
+          Rights Reserved.</p>
+        <p class="m-0">Issued by: Corporate Administration &amp; Human Resources (<span
+            class="text-cyan-400">hr@kaurikeep.co.nz</span>)</p>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       CUSTOM TOAST / CONFIRMATION MODAL (No alert() used)
+       CUSTOM TOAST NOTIFICATION
        ======================================================================== -->
-  <div id="kauri-toast" class="fixed bottom-5 right-5 z-[1100] max-w-sm w-full bg-[#091628] border border-cyan-400/50 text-white p-4 rounded-2xl shadow-2xl transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+  <div id="kauri-toast"
+    class="fixed bottom-5 right-5 z-[1100] max-w-sm w-full bg-[#091628] border border-cyan-400/50 text-white p-4 rounded-2xl shadow-2xl transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="flex items-start gap-3">
-      <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+      <div
+        class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
         <i class="fa-solid fa-circle-check text-lg"></i>
       </div>
       <div class="flex-1">
@@ -1624,9 +1749,18 @@
   </div>
 
   <!-- ========================================================================
-       JAVASCRIPT: SPA PAGE SWITCHING, MOBILE TOGGLE, ANIMATIONS & INTERACTIVITY
+       JAVASCRIPT: SUPABASE + EMAILJS + SPA NAVIGATION & INTERACTIVITY
        ======================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = "https://xqtgxjzwczztgxfgfzdg.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_zU4RCY5sDqosd34nM9wfKg_l-Qrs0DL";
+    const EMAILJS_SERVICE_ID = "service_0g4yj2i";
+    const EMAILJS_TEMPLATE_ID = "template_rt5i8wr";
+    const TARGET_EMAIL = "hr@kaurikeep.co.nz";
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     // Set current footer year
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
@@ -1647,23 +1781,20 @@
       mobileBackdrop.classList.add('hidden');
     }
 
-    // 4-Page SPA Switcher Function (Matched to your navbar onclick="switchPage(event, '...')")
+    // 4-Page SPA Switcher Function
     function switchPage(event, pageName) {
       if (event) {
         event.preventDefault();
       }
 
-      // Hide all pages
       const pages = document.querySelectorAll('.spa-page');
       pages.forEach(page => page.classList.remove('active-page'));
 
-      // Show selected page
       const targetPage = document.getElementById('page-' + pageName);
       if (targetPage) {
         targetPage.classList.add('active-page');
       }
 
-      // Update active nav link styling
       const navLinks = document.querySelectorAll('.navbar .menu-items a');
       navLinks.forEach(link => {
         if (link.getAttribute('data-nav') === pageName) {
@@ -1673,10 +1804,7 @@
         }
       });
 
-      // Close mobile drawer if open
       closeMobileMenu();
-
-      // Scroll smoothly to top & trigger scroll reveal observer
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setTimeout(triggerScrollReveals, 100);
     }
@@ -1695,7 +1823,7 @@
       reveals.forEach(el => observer.observe(el));
     }
 
-    // Animated Stat Counters (4,000+, 500+, 100%)
+    // Animated Stat Counters
     function animateCounters() {
       const counters = document.querySelectorAll('.stat-counter');
       counters.forEach(counter => {
@@ -1742,6 +1870,7 @@
       switchPage(null, 'contact');
       const msgBox = document.getElementById('inquiry-message');
       msgBox.value = `Hello Kauri Keep Logistics Team,\n\nWe would like to request a commercial proposal for:\n- Estimated Storage Volume: ${Number(pallets).toLocaleString()} Pallets\n- Weekly Container Devanning / Linehaul: ${containers} Containers/week\n- Estimated Resource Allocation: ${crew} & ${trucks}\n\nPlease contact us to discuss onboarding and dock scheduling.`;
+      syncMailtoLink();
       showToast('Allocation Pre-Filled', 'Your warehouse & fleet estimate has been added to the inquiry form.');
     }
 
@@ -1760,8 +1889,11 @@
       });
     }
 
-    // Copy to Clipboard Helper (iFrame-safe)
+    // Copy to Clipboard Helper
     function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
       const tempInput = document.createElement('input');
       tempInput.value = text;
       document.body.appendChild(tempInput);
@@ -1786,27 +1918,85 @@
       }, 4200);
     }
 
-    // Contact Form Submission Handler
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('sender-name').value.trim();
-      const dept = document.getElementById('inquiry-type').value;
-      const email = document.getElementById('sender-email').value.trim();
-      const phone = document.getElementById('sender-phone').value.trim();
-      const message = document.getElementById('inquiry-message').value.trim();
+    // Form Mailto Link Sync & Supabase + EmailJS Submission
+    const contactForm = document.getElementById("kauri-contact-form");
+    const submitBtn = document.getElementById("submit-inquiry-btn");
+    const feedbackEl = document.getElementById("form-feedback");
+    const mailtoBtn = document.getElementById("direct-mailto-btn");
 
-      // Update mailto link dynamically
-      const subject = encodeURIComponent(`[Kauri Keep Inquiry] ${dept} - ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nDepartment: ${dept}\n\nMessage:\n${message}`);
-      document.getElementById('direct-mailto-btn').href = `mailto:hr@kaurikeep.co.nz?subject=${subject}&body=${body}`;
+    function syncMailtoLink() {
+      const name = document.getElementById("sender-name").value.trim();
+      const company = document.getElementById("sender-company").value.trim();
+      const phone = document.getElementById("sender-phone").value.trim();
+      const dept = document.getElementById("inquiry-type").value;
+      const msg = document.getElementById("inquiry-message").value.trim();
 
-      showToast(
-        'Inquiry Logged for hr@kaurikeep.co.nz',
-        `Thank you, ${name}. Your ${dept} request has been prepared for Kauri Keep Administration & HR (+64 20 4017 5618).`
+      const subject = encodeURIComponent(`${dept} - ${name || "Inquiry"}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nCompany: ${company}\nPhone: ${phone}\nDepartment: ${dept}\n\nMessage:\n${msg}`
       );
-
-      document.getElementById('kauri-contact-form').reset();
+      mailtoBtn.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
     }
+
+    contactForm.addEventListener("input", syncMailtoLink);
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      feedbackEl.className = "text-sm mt-3 text-cyan-300";
+      feedbackEl.textContent = "Submitting your inquiry...";
+
+      const payload = {
+        full_name: document.getElementById("sender-name").value.trim(),
+        company: document.getElementById("sender-company").value.trim() || null,
+        email: document.getElementById("sender-email").value.trim(),
+        phone: document.getElementById("sender-phone").value.trim(),
+        inquiry_type: document.getElementById("inquiry-type").value,
+        message: document.getElementById("inquiry-message").value.trim()
+      };
+
+      const { error } = await supabaseClient
+        .from("inquiries")
+        .insert([payload]);
+
+      if (error) {
+        feedbackEl.className = "text-sm mt-3 text-rose-400";
+        feedbackEl.textContent = "Error saving inquiry: " + error.message;
+        submitBtn.disabled = false;
+        return;
+      }
+
+      try {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            full_name: payload.full_name,
+            company: payload.company || "N/A",
+            email: payload.email,
+            phone: payload.phone,
+            inquiry_type: payload.inquiry_type,
+            message: payload.message,
+            to_email: TARGET_EMAIL
+          }
+        );
+
+        feedbackEl.className = "text-sm mt-3 text-emerald-400";
+        feedbackEl.textContent = "Inquiry submitted successfully. Our HR & Corporate desk (hr@kaurikeep.co.nz) has received your record.";
+        showToast(
+          "Inquiry Submitted",
+          `Thank you, ${payload.full_name}. Your inquiry has been saved and sent to ${TARGET_EMAIL}.`
+        );
+      } catch (mailErr) {
+        console.error("EmailJS error:", mailErr);
+        feedbackEl.className = "text-sm mt-3 text-amber-300";
+        feedbackEl.textContent = "Inquiry saved in database, but email notification could not be sent right now.";
+      }
+
+      contactForm.reset();
+      syncMailtoLink();
+      submitBtn.disabled = false;
+    });
 
     // Initialize animations & counters on load
     window.addEventListener('DOMContentLoaded', () => {
@@ -1816,4 +2006,5 @@
     });
   </script>
 </body>
+
 </html>
