@@ -4,7 +4,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title></title>
+  <title>Kauri Keep Logistics & Warehousing Limited | Commercial Storage & Freight NZ</title>
+  <meta name="description"
+    content="Kauri Keep Logistics & Warehousing Limited offers end-to-end commercial warehousing, high-bay pallet racking, container devanning, and 500+ commercial transport fleet services across New Zealand." />
+  <meta name="keywords"
+    content="warehousing New Zealand, commercial logistics NZ, pallet storage, container devanning, freight distribution, Kauri Keep Logistics" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kaurikeep.co.nz/" />
+
+  <!-- Social Media Preview (Open Graph) -->
+  <meta property="og:title" content="Kauri Keep Logistics & Warehousing Limited" />
+  <meta property="og:description"
+    content="End-to-End Commercial Warehousing, Supply Chain Operations & 500+ Fleet Distribution across New Zealand." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kaurikeep.co.nz/" />
 
   <!-- Google Fonts: Archivo Black (Navbar & Display Headings) + Inter / Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +37,7 @@
   <!-- EmailJS SDK & Initialization -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
-    emailjs.init({ publicKey: "y5FZv1QQbqIyeUODy" });
+    emailjs.init({ publicKey: "_UETjaXEq3yWfCtcx" });
   </script>
 
   <!-- Tailwind CSS CDN -->
@@ -50,526 +63,67 @@
       }
     };
   </script>
-  <script>
-  emailjs.init({ publicKey: "_UETjaXEq3yWfCtcx" });
-</script>
 
-  <style>
-    /* ==========================================================================
-       1. BASE THEME & BRAND VARIABLES
-       ========================================================================== */
-    :root {
-      --bg-deep: #050d18;
-      --bg-surface: #091628;
-      --bg-card: rgba(12, 29, 52, 0.78);
-      --cyan-glow: rgb(66, 212, 251);
-      --blue-mid: rgb(38, 155, 214);
-      --blue-deep: #0b6fb8;
-      --border-cyan: rgba(66, 212, 251, 0.22);
-      --text-primary: #f8fafc;
-      --text-muted: #94a3b8;
-    }
+  <!-- SEO Structured Data (Schema Markup) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Kauri Keep Logistics & Warehousing Limited",
+    "url": "https://kaurikeep.co.nz/",
+    "email": "hr@kaurikeep.co.nz",
+    "telephone": "+642040175618",
+    "foundingDate": "2022-12-15",
+    "description": "End-to-End Commercial Warehousing, Supply Chain Operations & High-Capacity Freight Distribution across New Zealand."
+  }
+  </script>
+</head>
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-deep);
-    }
-
-    body {
-      background-color: var(--bg-deep);
-      color: var(--text-primary);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 0;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(38, 155, 214, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 85% 30%, rgba(66, 212, 251, 0.10) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(11, 111, 184, 0.12) 0%, transparent 50%);
-      background-attachment: fixed;
-    }
-
-    .archivo-black-regular {
-      font-family: "Archivo Black", sans-serif;
-      font-weight: 400;
-      font-style: normal;
-    }
-
-    /* ==========================================================================
-       2. CUSTOM NAVBAR & MOBILE HAMBURGER TOGGLE
-       ========================================================================== */
-    .navbar input[type="checkbox"],
-    .navbar .hamburger-lines {
-      display: none;
-    }
-
-    .container {
-      max-width: 1200px;
-      width: 100%;
-      margin: auto;
-    }
-
-    .navbar {
-      box-shadow: 0px 5px 15px 0px rgba(38, 155, 214, 0.25);
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      background: #050d18 !important;
-      color: #ffffff !important;
-      opacity: 0.96;
-      backdrop-filter: blur(12px);
-      z-index: 1000;
-      border: none;
-      outline: none;
-      padding: 0 !important;
-      border-bottom: 1px solid rgba(66, 212, 251, 0.18);
+<style>
+    .navbar,
+    .navbar-container,
+    .logo {
+      overflow: visible !important;
     }
 
     .navbar-container {
-      display: flex;
-      justify-content: space-between;
-      height: 68px;
-      width: 100%;
-      max-width: 1200px;
-      margin: auto;
-      padding: 0 20px;
-      align-items: center;
-      border: none;
+      height: 82px !important;
     }
 
-    .menu-items {
-      order: 2;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      list-style: none;
-      border: none;
-      margin: 0;
-      padding: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .menu-items::-webkit-scrollbar {
-      display: none;
-    }
-
-    .menu-items li {
-      list-style: none;
-      margin-left: 1.5rem;
-      font-size: 1.05rem;
-      letter-spacing: 0.03em;
-    }
-
-    .navbar a {
-      color: #ffffff !important;
-      text-decoration: none;
-      font-family: "Archivo Black", sans-serif;
-      font-weight: 400;
-      font-style: normal;
-      padding: 6px 2px;
-      display: inline-block;
-      transition: color 0.3s ease-in-out, transform 0.2s ease;
-    }
-
-    .navbar a:hover {
-      color: rgb(66, 212, 251) !important;
-    }
-
-    .navbar .menu-items a.active-nav {
-      color: rgb(66, 212, 251) !important;
-      border-bottom: 2px solid rgb(66, 212, 251);
-      text-shadow: 0 0 12px rgba(66, 212, 251, 0.45);
-    }
-
-    .logo {
-      order: 1;
-      margin: 0;
-      display: flex;
-      align-items: center;
-    }
-
-    .logo a {
-      display: flex;
-      align-items: center;
-      padding: 0;
+    .spa-page {
+      padding-top: 82px !important;
     }
 
     .logo img {
-      width: 155px;
-      height: auto;
-      max-height: 56px;
+      height: 76px !important;
+      width: auto !important;
+      min-width: 170px;
+      max-width: 320px;
+      max-height: none !important;
       object-fit: contain;
       display: block;
+      background: transparent;
+      transform: scale(1.42);
+      transform-origin: left center;
       filter: drop-shadow(0 0 8px rgba(66, 212, 251, 0.4));
-      transition: transform 0.3s ease;
-    }
-
-    .logo img:hover {
-      transform: scale(1.03);
     }
 
     @media (max-width: 768px) {
-      .navbar {
-        opacity: 0.98;
-      }
-
-      .navbar-container input[type="checkbox"],
-      .navbar-container .hamburger-lines {
-        display: block;
-      }
-
       .navbar-container {
-        display: block;
-        position: relative;
-        height: 68px;
-        width: 100%;
-        padding: 0 16px;
+        height: 74px !important;
       }
 
-      .navbar-container input[type="checkbox"] {
-        position: absolute;
-        display: block;
-        height: 34px;
-        width: 36px;
-        top: 17px;
-        left: 18px;
-        z-index: 15;
-        opacity: 0;
-        cursor: pointer;
-      }
-
-      .navbar-container .hamburger-lines {
-        height: 26px;
-        width: 34px;
-        position: absolute;
-        top: 21px;
-        left: 18px;
-        z-index: 10;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      .navbar-container .hamburger-lines .line {
-        display: block;
-        height: 3.5px;
-        width: 100%;
-        border-radius: 10px;
-        background: rgb(66, 212, 251) !important;
-        box-shadow: 0 0 8px rgba(66, 212, 251, 0.5);
-      }
-
-      .navbar-container .hamburger-lines .line1 {
-        transform-origin: 0% 0%;
-        transition: transform 0.3s ease-in-out;
-      }
-
-      .navbar-container .hamburger-lines .line2 {
-        transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
-      }
-
-      .navbar-container .hamburger-lines .line3 {
-        transform-origin: 0% 100%;
-        transition: transform 0.3s ease-in-out;
-      }
-
-      .navbar-container input[type="checkbox"]:checked~.hamburger-lines .line1 {
-        transform: rotate(42deg);
-      }
-
-      .navbar-container input[type="checkbox"]:checked~.hamburger-lines .line2 {
-        transform: scaleY(0);
-        opacity: 0;
-      }
-
-      .navbar-container input[type="checkbox"]:checked~.hamburger-lines .line3 {
-        transform: rotate(-42deg);
-      }
-
-      .navbar .menu-items {
-        position: fixed;
-        top: 68px;
-        left: 0;
-        width: 100%;
-        max-width: 320px;
-        height: calc(100vh - 68px);
-        background: linear-gradient(180deg, #050d18 0%, #09172b 100%);
-        border-right: 1px solid rgba(66, 212, 251, 0.28);
-        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.75);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 2rem 1.75rem;
-        gap: 1.25rem;
-        transform: translateX(-105%);
-        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-        z-index: 9;
-      }
-
-      .navbar-container input[type="checkbox"]:checked~.menu-items {
-        transform: translateX(0);
-      }
-
-      .navbar .menu-items li {
-        margin-left: 0;
-        width: 100%;
-        font-size: 1.15rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        padding-bottom: 0.75rem;
-      }
-
-      .navbar .menu-items li a {
-        width: 100%;
-        display: block;
-      }
-
-      .logo {
-        position: absolute;
-        top: 8px;
-        right: 16px;
+      .spa-page {
+        padding-top: 74px !important;
       }
 
       .logo img {
-        width: 135px;
-        max-height: 50px;
+        height: 62px !important;
+        min-width: 130px;
+        max-width: 230px;
+        transform: scale(1.32);
+        transform-origin: right center;
       }
-    }
-
-    /* ==========================================================================
-       3. SPA PAGE TRANSITIONS & CUSTOM ANIMATIONS
-       ========================================================================== */
-    .spa-page {
-      display: none;
-      padding-top: 68px;
-      min-height: calc(100vh - 120px);
-      animation: pageFadeSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .spa-page.active-page {
-      display: block;
-    }
-
-    @keyframes pageFadeSlide {
-      0% {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes floatSlow {
-      0%,
-      100% {
-        transform: translateY(0px);
-      }
-
-      50% {
-        transform: translateY(-8px);
-      }
-    }
-
-    .animate-float {
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
-
-    /* ==========================================================================
-       4. GLASSMORPHISM CARDS, GRADIENTS & UI COMPONENTS
-       ========================================================================== */
-    .kauri-card {
-      background: linear-gradient(145deg, rgba(13, 30, 54, 0.86), rgba(7, 17, 32, 0.92));
-      border: 1px solid rgba(66, 212, 251, 0.2);
-      border-radius: 1rem;
-      backdrop-filter: blur(10px);
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .kauri-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(66, 212, 251, 0.55);
-      box-shadow: 0 12px 32px -6px rgba(38, 155, 214, 0.25);
-    }
-
-    .btn-kauri-primary {
-      background: linear-gradient(135deg, #42d4fb 0%, #269bd6 55%, #0b6fb8 100%);
-      color: #050d18;
-      font-weight: 700;
-      border: none;
-      border-radius: 0.75rem;
-      padding: 0.8rem 1.65rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      box-shadow: 0 6px 20px rgba(66, 212, 251, 0.32);
-      transition: all 0.28s ease;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .btn-kauri-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(66, 212, 251, 0.5);
-      color: #050d18;
-    }
-
-    .btn-kauri-outline {
-      background: rgba(66, 212, 251, 0.06);
-      color: #42d4fb;
-      font-weight: 600;
-      border: 1px solid rgba(66, 212, 251, 0.45);
-      border-radius: 0.75rem;
-      padding: 0.8rem 1.6rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      transition: all 0.28s ease;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .btn-kauri-outline:hover {
-      background: rgba(66, 212, 251, 0.16);
-      border-color: #42d4fb;
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    .text-gradient-cyan {
-      background: linear-gradient(90deg, #ffffff 0%, #42d4fb 55%, #269bd6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .section-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.38rem 0.95rem;
-      border-radius: 9999px;
-      background: rgba(66, 212, 251, 0.1);
-      border: 1px solid rgba(66, 212, 251, 0.32);
-      color: #42d4fb;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .kauri-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-    }
-
-    .kauri-table th {
-      background: rgba(38, 155, 214, 0.18);
-      color: #42d4fb;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid rgba(66, 212, 251, 0.3);
-    }
-
-    .kauri-table td {
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      color: #e2e8f0;
-      font-size: 0.94rem;
-      vertical-align: top;
-    }
-
-    .kauri-table tr:hover td {
-      background: rgba(66, 212, 251, 0.05);
-    }
-
-    .facility-img-wrapper {
-      position: relative;
-      border-radius: 1rem;
-      overflow: hidden;
-      border: 1px solid rgba(66, 212, 251, 0.28);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
-    }
-
-    .facility-img-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-
-    .facility-img-wrapper:hover img {
-      transform: scale(1.04);
-    }
-
-    .kauri-input {
-      background: rgba(5, 13, 24, 0.85) !important;
-      border: 1px solid rgba(66, 212, 251, 0.28) !important;
-      color: #ffffff !important;
-      border-radius: 0.7rem !important;
-      padding: 0.75rem 1rem !important;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .kauri-input:focus {
-      border-color: #42d4fb !important;
-      box-shadow: 0 0 0 3px rgba(66, 212, 251, 0.18) !important;
-      outline: none !important;
-    }
-
-    .kauri-input::placeholder {
-      color: #64748b !important;
-    }
-
-    .filter-pill {
-      padding: 0.5rem 1.1rem;
-      border-radius: 9999px;
-      border: 1px solid rgba(66, 212, 251, 0.28);
-      background: rgba(9, 22, 40, 0.8);
-      color: #cbd5e1;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .filter-pill.active,
-    .filter-pill:hover {
-      background: linear-gradient(135deg, #42d4fb, #269bd6);
-      color: #050d18;
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(66, 212, 251, 0.35);
-    }
-
-    .tech-grid-bg {
-      background-size: 42px 42px;
-      background-image:
-        linear-gradient(to right, rgba(66, 212, 251, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(66, 212, 251, 0.04) 1px, transparent 1px);
     }
   </style>
 </head>
@@ -591,7 +145,8 @@
       <ul class="menu-items">
         <li><a href="#page-home" data-nav="home" class="active-nav" onclick="switchPage(event, 'home')">Home</a></li>
         <li><a href="#page-services" data-nav="services" onclick="switchPage(event, 'services')">Services</a></li>
-        <li><a href="#page-workforce" data-nav="workforce" onclick="switchPage(event, 'workforce')">About &amp; Safety</a></li>
+        <li><a href="#page-workforce" data-nav="workforce" onclick="switchPage(event, 'workforce')">About &amp;
+            Safety</a></li>
         <li><a href="#page-contact" data-nav="contact" onclick="switchPage(event, 'contact')">Contact</a></li>
       </ul>
 
@@ -1740,8 +1295,7 @@
   <div id="kauri-toast"
     class="fixed bottom-5 right-5 z-[1100] max-w-sm w-full bg-[#091628] border border-cyan-400/50 text-white p-4 rounded-2xl shadow-2xl transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="flex items-start gap-3">
-      <div
-        class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+      <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
         <i class="fa-solid fa-circle-check text-lg"></i>
       </div>
       <div class="flex-1">
@@ -1758,7 +1312,7 @@
   <script>
     const SUPABASE_URL = "https://xqtgxjzwczztgxfgfzdg.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_zU4RCY5sDqosd34nM9wfKg_l-Qrs0DL";
-    const EMAILJS_SERVICE_ID = "service_0g4yj2i";
+    const EMAILJS_SERVICE_ID = "service_uqkxy5c";
     const EMAILJS_TEMPLATE_ID = "template_rt5i8wr";
     const TARGET_EMAIL = "hr@kaurikeep.co.nz";
 
@@ -1895,7 +1449,7 @@
     // Copy to Clipboard Helper
     function copyText(text, label) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
+        navigator.clipboard.writeText(text).catch(() => { });
       }
       const tempInput = document.createElement('input');
       tempInput.value = text;
